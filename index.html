@@ -88,6 +88,7 @@ button{font:inherit;cursor:pointer}
 .res p{margin:8px 0}
 .peek{font-size:14px;color:var(--mute)}
 .peek b{color:var(--ink)}
+.wow{font-weight:900;text-transform:uppercase;letter-spacing:.04em;color:var(--accent,#e2692a);margin:.4em 0 0}
 details{margin:12px 0;font-size:14px}summary{cursor:pointer;font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:.1em}
 .all{display:grid;gap:8px;margin-top:10px}.all p{margin:0}
 </style>
@@ -318,11 +319,11 @@ function startDaily(){
 }
 function startUnl(){
  const pool=BANK.map((_,i)=>i);for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
- G={mode:'unl',list:pool,i:0,tiers:[],answers:[],lives:3,score:0};ask();
+ G={mode:'unl',list:pool.slice(0,PER_DAY),i:0,tiers:[],answers:[],score:0};ask();
 }
 function bar(){
  if(G.mode==='daily'){$('prog').innerHTML=G.list.map((_,i)=>`<i class="${i<G.tiers.length?'t'+G.tiers[i]:i===G.i?'now':''}"></i>`).join('');$('lives').innerHTML='';$('qNum').textContent=`Daily #${G.n} · Prompt ${G.i+1} of ${PER_DAY}`}
- else{$('prog').innerHTML=G.tiers.slice(-10).map(t=>`<i class="t${t}"></i>`).join('')||'<i></i>';$('lives').innerHTML=`<span>Lives ${'■'.repeat(G.lives)}${'□'.repeat(3-G.lives)}</span><span>Score ${G.score}</span>`;$('qNum').textContent=`Unlimited · Round ${G.i+1}`}
+ else{$('prog').innerHTML=G.list.map((_,i)=>`<i class="${i<G.tiers.length?'t'+G.tiers[i]:i===G.i?'now':''}"></i>`).join('');$('lives').innerHTML=`<span></span><span>Score ${G.score}</span>`;$('qNum').textContent=`Unlimited · Prompt ${G.i+1} of ${PER_DAY}`}
  $('topR').textContent=G.mode==='daily'?`Daily #${G.n}`:`Unlimited`;
 }
 function ask(){
@@ -347,13 +348,13 @@ function lock(raw,r){
  const pi=G.list[G.i],B=BANK[pi],tier=r?r.tier:0;
  G.tiers.push(tier);G.answers.push(raw.trim());
  if(G.mode==='daily'){if(G.tiers.length>=PER_DAY)DAYS[G.n].done=true;save('dc_days',DAYS)}
- else{G.score+=PTS[tier];if(!tier)G.lives--}
+ else{G.score+=PTS[tier]}
  const pick=(t,n)=>B.list.filter(x=>x.tier===t).sort(()=>Math.random()-.5).slice(0,n).map(x=>esc(x.show)).join(', ');
  const grails=pick(4,3),basics=pick(1,2);
  const groups=[4,3,2,1].map(t=>{const l=B.list.filter(x=>x.tier===t).map(x=>esc(x.show));return l.length?`<p><b class="c${t}">${NAMES[t]}</b> ${l.join(', ')}</p>`:''}).join('');
- const last=G.mode==='daily'?G.tiers.length>=PER_DAY:G.lives<=0;
+ const last=G.tiers.length>=PER_DAY;
  $('askBox').hidden=true;$('ansI').disabled=true;
- $('res').innerHTML=`<div class="big c${tier}">${NAMES[tier]}</div><div class="pts">${tier?`+${PTS[tier]}`:'+0'}${r?` <span class="peek">· about ${r.pct<1?r.pct.toFixed(2):Math.round(r.pct)}% of players say this</span>`:''}${G.mode==='unl'&&!tier?' · lost a life':''}</div>
+ $('res').innerHTML=`<div class="big c${tier}">${NAMES[tier]}</div><div class="pts">${tier?`+${PTS[tier]}`:'+0'}${r?` <span class="peek">· about ${r.pct<1?r.pct.toFixed(2):Math.round(r.pct)}% of players say this</span>`:''}</div>${tier===4?`<p class="wow">${rnd(WOW1)}</p>`:''}
  <p>${r?`You said <b>${esc(raw.trim())}</b>${norm(r.show)!==norm(raw)?`, autocorrected to <b>${esc(r.show)}</b>`:''}.`:`Time ran out${G.tries?` after ${G.tries} tr${G.tries===1?'y':'ies'}`:''}.`}</p>
  ${G.mode==='unl'&&basics?`<p class="peek">Everyone says: <b>${basics}</b></p>`:''}
  ${G.mode==='unl'?`<details><summary>See every answer</summary><div class="all">${groups}</div></details>`:''}
@@ -361,11 +362,25 @@ function lock(raw,r){
  $('res').hidden=false;bar();$('nextBtn').focus();
  $('nextBtn').addEventListener('click',()=>{G.i++;if(last)return G.mode==='daily'?doneDaily():doneUnl();ask()});
 }
+
+/* end of round lines, picked at random by score */
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const LINES=[
+ [0,["Zero. Did you even open your eyes?","Not one answer. The timer won that one.","0 points. Impressive in its own way.","You played five rounds and said nothing. Respect the silence I guess."]],
+ [1,["Basic all the way down. You shop at the mall huh.","That was a Nike, Supreme, Vans kind of run.","Your answers have been seen on every kid in the food court.","You named what everyone named. Bold of you to be that normal."]],
+ [75,["Mid. Like store brand cereal.","You know the brands from the mall window.","Lukewarm. Somebody tell this person about thrift stores.","Not bad, not good. Very beige of you."]],
+ [150,["Okay you're getting somewhere. Keep digging.","Decent. You've at least been inside a skate shop.","Half the time you went deep. The other half, Nike.","You're warm. Not hot. Warm."]],
+ [200,["Solid dig. You know a little too much.","Now we're talking. You've definitely watched a skate video start to finish.","Respectable. Your closet probably has a story.","You went past the front page. Good look."]],
+ [300,["Deep cuts. Who raised you?","You don't shop, you hunt.","That's a crate digger score right there.","Your answers made the group chat go quiet."]],
+ [400,["Wow. Okay. Are you the plug?","Insane. You've been in archive sales since middle school.","Certified hot shot. This is scary.","Somebody check this person's browser history for Grailed tabs."]],
+ [500,["PERFECT. Who are you and what do you sell?","500?? That's not a score, that's a lifestyle.","Flawless. Screenshot this and frame it.","Max points. You are the final boss of the skate shop."]]];
+function verdict(sc){let l=LINES[0][1];LINES.forEach(([min,arr])=>{if(sc>=min)l=arr});return rnd(l)}
+const WOW1=["WOW. Nobody says that.","Where did you even dig that up?","Grail. You're actually crazy.","Okay that's a deep cut.","The people are not ready for that answer.","Certified crate digger move.","That's going straight to the hall of fame."];
 function countdown(){const now=new Date();const t=chiDate(now);let ms=0;for(let m=1;m<=26*60;m++){if(chiDate(new Date(now.getTime()+m*60000))!==t){ms=m*60000;break}}const h=Math.floor(ms/36e5),m=Math.round(ms%36e5/6e4);return `${h}h ${m}m`}
 function doneDaily(){
  clearInterval(timer);const n=dayNum(),rec=DAYS[n],list=dailyList(n);const score=rec.tiers.reduce((a,t)=>a+PTS[t],0);
  const grid=rec.tiers.map(t=>SQ[t]).join('');const share=`Hot Shot #${n} ${score}/${PER_DAY*100}\n${grid}\nplay.burntla.com`;
- $('done').innerHTML=`<p class="k">Daily #${n}</p><h2>${score>=300?'Deep cuts only':score>=150?'Solid dig':'Too basic'}</h2><div class="score">${score}</div><p class="k">out of ${PER_DAY*100}</p><div class="grid">${grid}</div>
+ $('done').innerHTML=`<p class="k">Daily #${n}</p><h2>${verdict(score)}</h2><div class="score">${score}</div><p class="k">out of ${PER_DAY*100}</p><div class="grid">${grid}</div>
  <div class="row2"><button class="box on" id="copyBtn">Copy result</button><button class="box" id="goUnl">Play unlimited</button></div>
  <p class="note" id="copyMsg">Next daily in ${countdown()}</p>
  <div class="recap">${list.map((pi,i)=>{const mine=judge(pi,rec.answers[i]||'');const all=[4,3,2,1].map(t=>{const l=BANK[pi].list.filter(x=>x.tier===t).map(x=>`<span class="${mine&&mine.show===x.show?'you':''}">${esc(x.show)}</span>`);return l.length?`<span class="rk"><b class="c${t}">${NAMES[t]}</b> ${l.join(', ')}</span>`:''}).join('');return `<div><span>${esc(BANK[pi].q)}<br><span class="k">${esc(rec.answers[i]||'no answer')}</span><span class="ansAll" hidden>${all}</span></span><b class="c${rec.tiers[i]}">${NAMES[rec.tiers[i]]}</b></div>`}).join('')}</div>
@@ -378,7 +393,7 @@ function doneDaily(){
 function doneUnl(){
  clearInterval(timer);const best=Math.max(load('dc_unl_best',0),G.score);save('dc_unl_best',best);
  const grails=G.tiers.filter(t=>t===4).length;
- $('done').innerHTML=`<p class="k">Unlimited</p><h2>Out of lives</h2><div class="score">${G.score}</div><p class="k">${G.i} rounds · ${grails} grail${grails===1?'':'s'} · best ${best}</p><div class="grid">${G.tiers.map(t=>SQ[t]).join('')}</div>
+ $('done').innerHTML=`<p class="k">Unlimited</p><h2>${verdict(G.score)}</h2><div class="score">${G.score}</div><p class="k">out of ${PER_DAY*100} · ${grails} grail${grails===1?'':'s'} · best ${best}</p><div class="grid">${G.tiers.map(t=>SQ[t]).join('')}</div>
  <div class="row2"><button class="box on" id="again">Run it back</button><button class="box" id="goHome">Home</button></div>`;
  show('done');$('again').addEventListener('click',startUnl);$('goHome').addEventListener('click',home);
 }
