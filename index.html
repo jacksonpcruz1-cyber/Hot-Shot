@@ -324,7 +324,7 @@ function lock(raw,r){
  $('askBox').hidden=true;$('ansI').disabled=true;
  $('res').innerHTML=`<div class="big c${tier}">${NAMES[tier]}</div><div class="pts">${tier?`+${PTS[tier]}`:'+0'}${r?` <span class="peek">· about ${r.pct<1?r.pct.toFixed(2):Math.round(r.pct)}% of players say this</span>`:''}${G.mode==='unl'&&!tier?' · lost a life':''}</div>
  <p>${r?`You said <b>${esc(raw.trim())}</b>${norm(r.show)!==norm(raw)?`, autocorrected to <b>${esc(r.show)}</b>`:''}.`:`Time ran out${G.tries?` after ${G.tries} tr${G.tries===1?'y':'ies'}`:''}.`}</p>
- ${G.mode==='unl'&&basics?`<p class="peek">Everyone says: <b>${basics}</b></p>`:''}${G.mode==='unl'&&grails&&tier<4?`<p class="peek">Grails you could have had: <b>${grails}</b></p>`:''}
+ ${G.mode==='unl'&&basics?`<p class="peek">Everyone says: <b>${basics}</b></p>`:''}
  ${G.mode==='unl'?`<details><summary>See every answer</summary><div class="all">${groups}</div></details>`:''}
  <button class="box on" id="nextBtn">${last?'See results':'Next prompt'}</button>`;
  $('res').hidden=false;bar();$('nextBtn').focus();
