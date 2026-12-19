@@ -2,7 +2,7 @@
 # Rebuilds index.html from the files in src/. Run from the repo root: bash build.sh
 set -e
 cd "$(dirname "$0")"
-{ cat src/head.html; printf '\n<script>\n'; cat src/data.js src/extra.js src/deep*.js; printf '</script>\n<script>\n'; cat src/game.js; printf '</script>\n</body>\n</html>\n'; } > /tmp/hs_build.html
+{ cat src/head.html; printf '\n<script>\n'; cat src/data.js src/extra.js src/deep[1-6].js src/deep7.js; printf '</script>\n<script>\n'; cat src/game.js; printf '</script>\n</body>\n</html>\n'; } > /tmp/hs_build.html
 python3 - <<'PY'
 import re
 h=open('/tmp/hs_build.html').read()

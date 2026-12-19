@@ -13,14 +13,15 @@ const PER_DAY=5,SECS=20;
 
 /* answer bank: starter tiers 1 to 5 fold into 4 tiers */
 const BANK=PROMPTS.map(p=>{const map=new Map(),list=[];(p.a+(DEEP[p.q]?','+DEEP[p.q]:'')).split(',').forEach(e=>{const [names,t]=e.split('/');const al=names.split('|');const show=cap(al[0]);if(list.some(x=>x.show===show))return;const o={show,raw:+t,tier:0};list.push(o);al.forEach(x=>{const k=norm(x);if(k&&!map.has(k))map.set(k,o)})});
- /* rarity: rank every answer from most common to rarest. Grail is always the 2 rarest, Rare is only the next 4.5% of answers,
+ /* rarity: rank every answer from most common to rarest. Grail is always the 2 rarest, Rare is only the next 5% of answers (the really obscure ones),
     Basic is the answers almost everyone says, and every other real answer is Fresh. */
+ if(typeof BUMP!=='undefined'&&BUMP[p.q])Object.entries(BUMP[p.q]).forEach(([k,v])=>{const o=map.get(norm(k));if(o)o.raw=v});
  const ord=list.map((_,i)=>i).sort((a,b)=>list[b].raw-list[a].raw||b-a);
- const N=list.length,nRare=Math.max(1,Math.round(N*.045));
+ const N=list.length,nRare=Math.max(1,Math.round(N*.05));
  ord.forEach((i,r)=>{const o=list[i];o.tier=r<2?4:r<2+nRare?3:o.raw<=2?1:2});
  /* starter estimate of how many players say each answer, until real answers are counted */
- const W=[0,30,6,1,.5,.25,.2];const tot=list.reduce((s,o)=>s+W[Math.min(6,o.raw)||3],0);
- list.forEach(o=>o.pct=Math.max(.01,100*W[Math.min(6,o.raw)||3]/tot)*(o.tier===4?.5:1));
+ const W=[0,30,6,1,.5,.25,.2,.15];const tot=list.reduce((s,o)=>s+W[Math.min(7,o.raw)||3],0);
+ list.forEach(o=>o.pct=Math.max(.01,100*W[Math.min(7,o.raw)||3]/tot)*(o.tier===4?.5:1));
  return{q:p.q,map,list}});
 function lev(a,b){/* edits between two words, a swapped pair of letters counts as one */const m=a.length,n=b.length;if(Math.abs(m-n)>3)return 9;const d=[];for(let i=0;i<=m;i++){d[i]=[i];for(let j=1;j<=n;j++)d[i][j]=i?0:j}for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){const c=a[i-1]===b[j-1]?0:1;d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[m][n]}
 function judge(pi,raw){const k=norm(raw);if(!k)return null;const m=BANK[pi].map;if(m.has(k))return m.get(k);
@@ -37,7 +38,7 @@ function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1
 /* the first 34 prompts are shuffled once. Prompts added later go to the end in the order they were added, so days already scheduled never change */
 const BASE=34;const R=mulberry(20261219);const ORDER=BANK.map((_,i)=>i).slice(0,BASE);for(let i=ORDER.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[ORDER[i],ORDER[j]]=[ORDER[j],ORDER[i]]}for(let i=BASE;i<BANK.length;i++)ORDER.push(i);
 function chiDate(d=new Date()){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles'}).format(d)}
-function dayNum(){const [y,m,d]=chiDate().split('-').map(Number);return Math.max(1,Math.round((Date.UTC(y,m-1,d)-Date.UTC(2026,11,19))/864e5)+1)}
+function dayNum(){const [y,m,d]=chiDate().split('-').map(Number);return Math.max(1,Math.round((Date.UTC(y,m-1,d)-Date.UTC(2026,11,18))/864e5)+1)}
 function dailyList(n){return Array.from({length:PER_DAY},(_,i)=>ORDER[((n-1)*PER_DAY+i)%ORDER.length])}
 
 /* saved progress, this browser only */
@@ -153,3 +154,9 @@ $('unlBtn').addEventListener('click',startUnl);
 $('homeLink').addEventListener('click',e=>{e.preventDefault();home()});
 home();
 }
+/* came from the locked password page: send every store link back to it */
+(function(){let pw=false;try{pw=new URLSearchParams(location.search).get('from')==='password'}catch(e){}
+ if(!pw)return;
+ document.querySelectorAll('a[href^="https://burntla.com"]').forEach(a=>{a.href='https://burntla.com/password';
+  if(a.classList.contains('nav'))a.textContent='Back.';
+  else if(!/^burntla\.com/i.test(a.textContent.trim()))a.hidden=true})})();

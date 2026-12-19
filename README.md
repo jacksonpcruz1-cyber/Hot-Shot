@@ -4,8 +4,9 @@ Daily rare answer trivia by burnt. Live at https://play.burntla.com (Vercel depl
 
 ## How it's built
 - `src/data.js` and `src/extra.js` hold the prompts. Each prompt is `{q:"Name a ...",a:"answer|alias/tier,..."}`.
-- `src/deep*.js` add more answers to existing prompts with `add("Name a ...","answer|alias/tier,...")`.
-- Tier numbers: 1 = almost everyone says it, 2 = common, 3 to 5 = deeper, 6 = hand picked Grail.
+- `src/deep1.js` to `src/deep6.js` add more answers to existing prompts with `add("Name a ...","answer|alias/tier,...")`.
+- `src/deep7.js` hand picks rarity per prompt (BUMP).
+- Tier numbers: 1 = almost everyone says it, 2 = common, 3 to 5 = deeper, 6 = really obscure (Rare), 7 = hand picked Grail.
 - `src/game.js` is the game. `src/head.html` is the page and styles.
 - After any change run `bash build.sh`, which rebuilds `index.html`, then commit and push.
 
