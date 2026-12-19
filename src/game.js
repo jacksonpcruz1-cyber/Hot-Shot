@@ -17,8 +17,8 @@ const BANK=PROMPTS.map(p=>{const map=new Map(),list=[];(p.a+(DEEP[p.q]?','+DEEP[
  const N=list.length,nRare=Math.max(1,Math.round(N*.05));
  ord.forEach((i,r)=>{const o=list[i];o.tier=r<2?4:r<2+nRare?3:o.raw<=2?1:2});
  /* starter estimate of how many players say each answer, until real answers are counted */
- const W=[0,30,6,1,.5,.25,.2];const tot=list.reduce((s,o)=>s+W[Math.min(6,o.raw)||3],0);
- list.forEach(o=>o.pct=Math.max(.01,100*W[Math.min(6,o.raw)||3]/tot)*(o.tier===4?.5:1));
+ const W=[0,30,6,1,.5,.25,.2,.15];const tot=list.reduce((s,o)=>s+W[Math.min(7,o.raw)||3],0);
+ list.forEach(o=>o.pct=Math.max(.01,100*W[Math.min(7,o.raw)||3]/tot)*(o.tier===4?.5:1));
  return{q:p.q,map,list}});
 function lev(a,b){/* edits between two words, a swapped pair of letters counts as one */const m=a.length,n=b.length;if(Math.abs(m-n)>3)return 9;const d=[];for(let i=0;i<=m;i++){d[i]=[i];for(let j=1;j<=n;j++)d[i][j]=i?0:j}for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){const c=a[i-1]===b[j-1]?0:1;d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[m][n]}
 function judge(pi,raw){const k=norm(raw);if(!k)return null;const m=BANK[pi].map;if(m.has(k))return m.get(k);
