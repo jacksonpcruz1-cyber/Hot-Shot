@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hot Shot</title>
+<meta name="claude:search" content="A daily rare answer trivia game from burnt. about fashion, streetwear, skate and city culture. Each prompt has many right answers and the rarer yours is, the more points it scores across four tiers: Basic, Fresh, Rare and Grail. There is a daily set of five prompts with a shareable result grid and an unlimited mode you can replay as much as you want, like a Wordle style daily puzzle.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#111;--mute:#6b6b6b;--line:#dcdcdc;--or:#e2692a;--t1:#8a8a8a;--t2:#2f6fdb;--t3:#7a3fd1;--t4:#e2692a}
+:root,:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Black",Archivo,sans-serif;text-transform:uppercase;line-height:1.02;margin:0}
+button{font:inherit;cursor:pointer}
+.box{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 28px;border:1px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);font-weight:700;font-size:11px;letter-spacing:.18em;text-transform:uppercase;transition:background .15s,color .15s}
+.box:hover,.box.on{background:var(--ink);color:var(--bg)}.box:disabled{opacity:.4;cursor:default}
+.box:focus-visible,input:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.dot{color:var(--or)}.k{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.wrap{max-width:640px;margin:0 auto;padding:16px}[hidden]{display:none!important}
+.c1{color:var(--t1)}.c2{color:var(--t2)}.c3{color:var(--t3)}.c4{color:var(--t4)}.c0{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:22px 20px}
+.top .logo{font-family:"Archivo Black";color:var(--or);font-size:24px;text-decoration:none;letter-spacing:-.01em}
+.top .nav{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+.top .r{justify-self:end;color:var(--mute)}
+</style>
+<header class="top"><a class="nav" href="https://burntla.com/collections/all">Shop.</a><a class="logo" href="#" id="homeLink">burnt.</a><span class="nav r" id="topR"></span></header>
+
+<style>
+#home{text-align:center;padding-top:6vh}
+#home h1{font-size:clamp(48px,14vw,104px)}
+.tagl{color:var(--ink);font-size:13px;letter-spacing:.06em;text-transform:uppercase;max-width:28em;margin:18px auto 34px}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 auto 24px;max-width:480px}
+.ladder div{border:1px solid var(--line);padding:10px 4px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.ladder small{display:block;font-size:10px;color:var(--mute);letter-spacing:.04em;margin-top:2px;text-transform:none}
+.ladder b{display:block;font-family:"Archivo Black";font-size:20px;letter-spacing:0}
+.modes{display:grid;gap:12px;width:min(100%,260px);margin:0 auto}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:440px;margin:48px auto 0;padding-top:22px;border-top:1px solid var(--line)}
+.stats div{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--mute)}
+.stats b{display:block;font-family:"Archivo Black";font-size:26px;color:var(--ink);letter-spacing:0}
+.note{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:22px}
+</style>
+<section id="home" class="wrap">
+ <p class="k">burnt<span class="dot">.</span> presents</p>
+ <h1>Hot Shot<span class="dot">.</span></h1>
+ <p class="tagl">Answer with the rarest answer and get more points.</p>
+ <div class="modes">
+  <button class="box on" id="dailyBtn">Play today's five</button>
+  <button class="box" id="unlBtn">Unlimited.</button>
+ </div>
+ <div class="stats" id="stats"></div>
+ <p class="note">Five prompts a day. One shot each. New set at midnight Pacific time.</p>
+</section>
+
+<style>
+#play{padding-top:22px}
+.prog{display:flex;gap:6px;margin-bottom:18px}
+.prog i{flex:1;height:8px;background:var(--line)}
+.prog i.t1{background:var(--t1)}.prog i.t2{background:var(--t2)}.prog i.t3{background:var(--t3)}.prog i.t4{background:var(--t4)}.prog i.t0{background:var(--ink);opacity:.25}.prog i.now{background:var(--ink)}
+.lives{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;display:flex;justify-content:space-between}
+#qText{font-size:clamp(28px,7.5vw,46px);margin:8px 0 18px}
+#qText::after,#done h2::after{content:'.';color:var(--or)}
+.timer{height:6px;background:var(--line);margin-bottom:14px}.timer i{display:block;height:100%;background:var(--or);width:100%}
+.ans{display:flex;gap:8px}
+.ans input{flex:1;min-height:44px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font:500 16px Archivo,sans-serif;padding:0 14px;border-radius:0}
+.ans input::placeholder{text-transform:uppercase;letter-spacing:.14em;font-size:11px;color:var(--mute)}
+.trymsg{font-size:14px;color:var(--mute);min-height:22px;margin:10px 0 0}.trymsg b{color:var(--ink)}
+.nope{animation:nope .3s}@keyframes nope{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.res{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
+.big{font-family:"Archivo Black";font-size:clamp(40px,12vw,72px);text-transform:uppercase;line-height:1}
+.pts{font-family:"Archivo Black";font-size:22px}
+.res p{margin:8px 0}
+.peek{font-size:14px;color:var(--mute)}
+.peek b{color:var(--ink)}
+.wow{font-weight:900;text-transform:uppercase;letter-spacing:.04em;color:var(--accent,#e2692a);margin:.4em 0 0}
+details{margin:12px 0;font-size:14px}summary{cursor:pointer;font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:.1em}
+.all{display:grid;gap:8px;margin-top:10px}.all p{margin:0}
+</style>
+<section id="play" class="wrap" hidden>
+ <div class="prog" id="prog"></div>
+ <div class="lives" id="lives"></div>
+ <p class="k" id="qNum"></p>
+ <h2 id="qText"></h2>
+ <div id="askBox">
+  <div class="timer"><i id="tbar"></i></div>
+  <form class="ans" id="ansF"><input id="ansI" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your answer." aria-label="Your answer"><button class="box on" style="min-height:44px">Lock in.</button></form>
+  <p class="trymsg" id="tryMsg" aria-live="polite"></p>
+ </div>
+ <div class="res" id="res" hidden aria-live="polite"></div>
+</section>
+
+<style>
+#done{text-align:center;padding-top:26px}
+#done h2{font-size:clamp(34px,9vw,56px);margin:6px 0}
+.grid{font-size:30px;letter-spacing:4px;margin:14px 0}
+.score{font-family:"Archivo Black";font-size:64px;line-height:1;color:var(--or)}
+.recap{text-align:left;border-top:1px solid var(--line);margin:22px 0;padding-top:12px}
+.recap div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.recap b{font-weight:800}
+.rk{display:block;font-size:13px;color:var(--mute);margin-top:6px;font-weight:400}.rk b{font-weight:800}.you{text-decoration:underline;text-decoration-color:var(--or);text-decoration-thickness:2px}
+.row2{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+</style>
+<section id="done" class="wrap" hidden></section>
+<style>
+.foot{border-top:1px solid var(--line);margin-top:70px;padding:34px 16px;text-align:center;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 26px}
+.foot a{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+.foot a:hover{color:var(--or)}
+</style>
+<footer class="foot"><a href="https://burntla.com">burntla.com.</a><a href="https://burntla.com/collections/all">Shop.</a><a href="https://burntla.com/pages/about">About.</a><a href="https://burntla.com/pages/contact">Contact.</a></footer>
