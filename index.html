@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hot Shot by burnt.</title>
+<meta name="description" content="A daily rare answer trivia game from burnt. Fashion, streetwear, skate and city culture. Name the rarest answer and get the most points.">
+<meta property="og:title" content="Hot Shot by burnt.">
+<meta property="og:description" content="Name the rarest answer. Get the most points. Five new prompts every day.">
+<meta property="og:image" content="https://play.burntla.com/og.png">
+<meta property="og:url" content="https://play.burntla.com">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="/star.png">
+<link rel="apple-touch-icon" href="/star.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#111;--mute:#6b6b6b;--line:#dcdcdc;--or:#e2692a;--t1:#8a8a8a;--t2:#2f6fdb;--t3:#7a3fd1;--t4:#e2692a}
+:root,:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Black",Archivo,sans-serif;text-transform:uppercase;line-height:1.02;margin:0}
+button{font:inherit;cursor:pointer}
+.box{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 28px;border:1px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);font-weight:700;font-size:11px;letter-spacing:.18em;text-transform:uppercase;transition:background .15s,color .15s}
+.box:hover,.box.on{background:var(--ink);color:var(--bg)}.box:disabled{opacity:.4;cursor:default}
+.box:focus-visible,input:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.dot{color:var(--or)}.k{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.wrap{max-width:640px;margin:0 auto;padding:16px}[hidden]{display:none!important}
+.c1{color:var(--t1)}.c2{color:var(--t2)}.c3{color:var(--t3)}.c4{color:var(--t4)}.c0{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:22px 20px}
+.top .logo{font-family:"Archivo Black";color:var(--or);font-size:24px;text-decoration:none;letter-spacing:-.01em}
+.top .nav{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+.top .r{justify-self:end;color:var(--mute)}
+</style>
+<header class="top"><a class="nav" href="https://burntla.com/collections/all">Shop.</a><a class="logo" href="#" id="homeLink">burnt.</a><span class="nav r" id="topR"></span></header>
+
+<style>
+#home{text-align:center;padding-top:6vh}
+#home h1{font-size:clamp(48px,14vw,104px)}
+.tagl{color:var(--ink);font-size:13px;letter-spacing:.06em;text-transform:uppercase;max-width:28em;margin:18px auto 34px}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 auto 24px;max-width:480px}
+.ladder div{border:1px solid var(--line);padding:10px 4px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.ladder small{display:block;font-size:10px;color:var(--mute);letter-spacing:.04em;margin-top:2px;text-transform:none}
+.ladder b{display:block;font-family:"Archivo Black";font-size:20px;letter-spacing:0}
+.modes{display:grid;gap:12px;width:min(100%,260px);margin:0 auto}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:440px;margin:48px auto 0;padding-top:22px;border-top:1px solid var(--line)}
+.stats div{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--mute)}
+.stats b{display:block;font-family:"Archivo Black";font-size:26px;color:var(--ink);letter-spacing:0}
+.note{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:22px}
+</style>
+<section id="home" class="wrap">
+ <p class="k">burnt<span class="dot">.</span> presents</p>
+ <h1>Hot Shot<span class="dot">.</span></h1>
+ <p class="tagl">Answer with the rarest answer and get more points.</p>
+ <div class="modes">
+  <button class="box on" id="dailyBtn">Play today's five</button>
+  <button class="box" id="unlBtn">Unlimited.</button>
+ </div>
+ <div class="stats" id="stats"></div>
+ <p class="note">Five prompts a day. One shot each. New set at midnight Pacific time.</p>
+</section>
+
+<style>
+#play{padding-top:22px}
+.prog{display:flex;gap:6px;margin-bottom:18px}
+.prog i{flex:1;height:8px;background:var(--line)}
+.prog i.t1{background:var(--t1)}.prog i.t2{background:var(--t2)}.prog i.t3{background:var(--t3)}.prog i.t4{background:var(--t4)}.prog i.t0{background:var(--ink);opacity:.25}.prog i.now{background:var(--ink)}
+.lives{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;display:flex;justify-content:space-between}
+#qText{font-size:clamp(28px,7.5vw,46px);margin:8px 0 18px}
+#qText::after,#done h2::after{content:'.';color:var(--or)}
+.timer{height:6px;background:var(--line);margin-bottom:14px}.timer i{display:block;height:100%;background:var(--or);width:100%}
+.ans{display:flex;gap:8px}
+.ans input{flex:1;min-height:44px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font:500 16px Archivo,sans-serif;padding:0 14px;border-radius:0}
+.ans input::placeholder{text-transform:uppercase;letter-spacing:.14em;font-size:11px;color:var(--mute)}
+.trymsg{font-size:14px;color:var(--mute);min-height:22px;margin:10px 0 0}.trymsg b{color:var(--ink)}
+.nope{animation:nope .3s}@keyframes nope{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.res{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
+.big{font-family:"Archivo Black";font-size:clamp(40px,12vw,72px);text-transform:uppercase;line-height:1}
+.pts{font-family:"Archivo Black";font-size:22px}
+.res p{margin:8px 0}
+.peek{font-size:14px;color:var(--mute)}
+.peek b{color:var(--ink)}
+details{margin:12px 0;font-size:14px}summary{cursor:pointer;font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:.1em}
+.all{display:grid;gap:8px;margin-top:10px}.all p{margin:0}
+</style>
+<section id="play" class="wrap" hidden>
+ <div class="prog" id="prog"></div>
+ <div class="lives" id="lives"></div>
+ <p class="k" id="qNum"></p>
+ <h2 id="qText"></h2>
+ <div id="askBox">
+  <div class="timer"><i id="tbar"></i></div>
+  <form class="ans" id="ansF"><input id="ansI" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your answer." aria-label="Your answer"><button class="box on" style="min-height:44px">Lock in.</button></form>
+  <p class="trymsg" id="tryMsg" aria-live="polite"></p>
+ </div>
+ <div class="res" id="res" hidden aria-live="polite"></div>
+</section>
+
+<style>
+#done{text-align:center;padding-top:26px}
+#done h2{font-size:clamp(34px,9vw,56px);margin:6px 0}
+.grid{font-size:30px;letter-spacing:4px;margin:14px 0}
+.score{font-family:"Archivo Black";font-size:64px;line-height:1;color:var(--or)}
+.recap{text-align:left;border-top:1px solid var(--line);margin:22px 0;padding-top:12px}
+.recap div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.recap b{font-weight:800}
+.rk{display:block;font-size:13px;color:var(--mute);margin-top:6px;font-weight:400}.rk b{font-weight:800}.you{text-decoration:underline;text-decoration-color:var(--or);text-decoration-thickness:2px}
+.row2{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+</style>
+<section id="done" class="wrap" hidden></section>
+<style>
+.foot{border-top:1px solid var(--line);margin-top:70px;padding:34px 16px;text-align:center;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 26px}
+.foot a{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+.foot a:hover{color:var(--or)}
+</style>
+<footer class="foot"><a href="https://burntla.com">burntla.com.</a><a href="https://burntla.com/collections/all">Shop.</a><a href="https://burntla.com/pages/about">About.</a><a href="https://burntla.com/pages/contact">Contact.</a></footer>
+
+<script>
+
+/* Prompts. Each answer is "name|alias/tier". Tier 1 is what everyone says, tier 5 is a one of one. Starter estimates until real answers are counted. */
+const PROMPTS=[
+{q:"Name a streetwear brand",a:"supreme/1,stussy|stüssy/1,bape|a bathing ape/1,off white|offwhite/2,palace/2,kith/2,fear of god|essentials/2,corteiz|crtz/2,obey/3,huf/3,the hundreds/3,diamond supply|diamond supply co/3,anti social social club|assc/3,billionaire boys club|bbc/3,human made/3,aime leon dore|ald/3,noah/3,trapstar/3,sp5der|spider/3,hellstar/3,denim tears/3,golf wang/3,rhude/3,palm angels/3,neighborhood/4,wtaps/4,undercover/4,brain dead/4,online ceramics/4,cactus plant flea market|cpfm/4,awake ny|awake/4,pleasures/4,market|chinatown market/4,ice cream/4,carhartt wip|carhartt/2,stray rats/4,babylon/4,mishka/4,lrg/4,crooks and castles/4,10 deep/5,ecko|ecko unltd/4,fubu/4,karl kani/4,akademiks/5,rocawear/4,sean john/4,kapital/5,burnt/5"},
+{q:"Name a skate shoe brand",a:"vans/1,nike sb/1,dc|dc shoes/2,adidas skateboarding|adidas/2,new balance numeric|nb numeric|numeric/3,etnies/2,es/3,emerica/3,lakai/3,globe/3,osiris/3,supra/3,dvs/4,converse cons|cons|converse/2,last resort ab|last resort/4,fallen/4,circa/4,adio/4,state footwear|state/5,straye/5,gravis/5,ipath/5"},
+{q:"Name a flip trick",a:"kickflip/1,heelflip/1,tre flip|360 flip|treflip/2,varial flip|varial kickflip/2,hardflip/2,inward heelflip|inward heel/3,laser flip/3,impossible/3,frontside flip/3,backside flip/3,double kickflip|double flip/3,nollie flip|nollie kickflip/3,casper flip/4,dolphin flip/4,ghetto bird/4,pressure flip/4,bigspin flip/4,hospital flip/5,late flip/4,varial heelflip/3,body varial/4,sex change/5,illusion flip/5,primo flip/5,daffy/5,dragon flip/5"},
+{q:"Name a grind or slide",a:"50 50|fifty fifty|5050/1,boardslide/1,5 0|five o|50/2,nosegrind/2,crooked grind|crooks|crooked/2,smith grind|smith/2,feeble grind|feeble/2,lipslide/2,noseslide/2,tailslide/2,bluntslide|blunt slide/3,noseblunt|noseblunt slide/3,salad grind|salad/3,suski|suski grind/4,willy grind|willy/4,overcrook/4,k grind/4,darkslide/5,losi grind|losi/5,hurricane/5,sugarcane/5,barley grind|barley/5,anchor grind/5"},
+{q:"Name a part of a skateboard",a:"deck/1,wheels/1,trucks/1,griptape|grip tape|grip/1,bearings/2,bolts|hardware/2,nose/2,tail/2,bushings/3,kingpin/3,baseplate/3,hanger/3,axle/3,risers|riser pads/3,concave/4,pivot cup/4,washers/4,speed rings/5,spacers/5,axle nuts/4,kicktail/4,wheelbase/5"},
+{q:"Name a sneaker brand",a:"nike/1,adidas/1,jordan|air jordan/1,new balance/1,puma/2,converse/2,vans/2,reebok/2,asics/2,salomon/3,on|on running/3,hoka/3,saucony/3,fila/3,skechers/3,under armour/3,mizuno/4,onitsuka tiger/4,k swiss/4,diadora/4,brooks/4,le coq sportif/5,karhu/5,merrell/4,li ning/5,anta/5,spalding/5,british knights/5,lugz/5,pf flyers/5,keds/4,veja/4,autry/5"},
+{q:"Name a Nike shoe",a:"air force 1|af1|air force one/1,dunk|dunk low|sb dunk/1,air max 90/2,air max 1/2,air max 95/2,air max 97/2,blazer/2,cortez/2,air jordan 1|jordan 1/1,vapormax/3,huarache/3,air max plus|tn/3,shox/3,pegasus/3,killshot/3,presto|air presto/3,foamposite/3,uptempo|air more uptempo/4,air max 270/3,p 6000/4,v2k/4,vomero/4,waffle racer/4,air rift/5,air mag/5,air yeezy/5,total 90/5,air trainer 1/5,air max 180/5,acg/4,zoom kobe|kobe/3,lebron/3,kd/4"},
+{q:"Name a fabric",a:"cotton/1,denim/1,leather/1,silk/1,wool/1,polyester/2,linen/2,fleece/2,nylon/2,velvet/2,corduroy/3,cashmere/3,satin/3,suede/3,flannel/3,canvas/3,jersey/3,spandex/3,twill/4,chiffon/4,tweed/4,rayon/4,seersucker/4,terry|french terry/4,velour/4,chambray/4,gabardine/5,mohair/4,merino/4,ripstop/5,poplin/5,muslin/5,organza/5,taffeta/5,tulle/4,boucle/5,cordura/5,lyocell|tencel/5,oxford/4"},
+{q:"Name a denim brand",a:"levis|levi s|levi/1,wrangler/1,lee/2,diesel/2,true religion/2,guess/3,g star|g star raw/3,7 for all mankind/3,nudie|nudie jeans/3,acne studios|acne/3,ksubi/3,purple brand/3,amiri/3,evisu/3,apc|a p c/4,rag and bone/4,citizens of humanity/4,ag|ag jeans/4,frame/4,madewell/4,lucky brand/4,rock revival/4,miss me/4,pepe jeans/5,edwin/5,naked and famous/5,momotaro/5,iron heart/5,kapital/5,big john/5,carhartt/3,dickies/3,ecko/4"},
+{q:"Name a hat style",a:"baseball cap|cap/1,beanie/1,snapback/2,fitted/2,trucker/2,bucket hat|bucket/2,dad hat/3,beret/3,fedora/3,cowboy hat|cowboy/3,visor/3,five panel|5 panel/4,camp cap/4,newsboy/4,flat cap/4,trapper/4,top hat/3,bowler/4,panama/4,boonie/5,balaclava/4,cloche/5,pork pie/5,ushanka/5,deerstalker/5,sombrero/4,beret/3,kufi/5,turban/5"},
+{q:"Name a pant fit",a:"skinny/1,slim/1,baggy/1,straight/2,relaxed/2,bootcut/2,wide leg/2,flare/3,tapered/3,cargo/2,carpenter/3,jogger/3,double knee/4,loose/3,regular/3,barrel/4,balloon/5,pleated/4,chino/4,parachute/4,drop crotch/5,cropped/4,stacked/4,big boy/5"},
+{q:"Name a pattern",a:"stripes|striped/1,plaid/1,polka dot|polka dots/1,camo|camouflage/2,leopard|leopard print/2,checkerboard|checkered/2,floral/2,tie dye/2,paisley/3,houndstooth/3,argyle/3,zebra/3,gingham/3,pinstripe/3,herringbone/4,chevron/4,tartan/4,fair isle/5,damask/5,ikat/5,toile/5,flame|flames/3,bandana print/4,snakeskin/4,cow print/4"},
+{q:"Name a luxury fashion house",a:"gucci/1,louis vuitton|lv/1,prada/1,chanel/1,dior/2,balenciaga/2,versace/2,fendi/2,hermes/2,saint laurent|ysl/2,givenchy/3,burberry/3,valentino/3,bottega veneta|bottega/3,dolce and gabbana|d and g/3,armani/3,celine/4,loewe/4,miu miu/4,maison margiela|margiela/4,rick owens/4,comme des garcons|cdg/4,alexander mcqueen|mcqueen/4,moschino/4,chloe/4,the row/5,jil sander/5,yohji yamamoto|yohji/5,issey miyake/5,marni/5,lanvin/5,kenzo/4,balmain/4,tom ford/4"},
+{q:"Name a skateboard company",a:"element/1,santa cruz/1,baker/2,girl/2,zero/2,powell peralta|powell/2,plan b/2,real/3,anti hero/3,deathwish/3,chocolate/3,toy machine/3,primitive/3,enjoi/3,blind/3,flip/3,birdhouse/2,zoo york/4,alien workshop/4,habitat/4,polar/4,hockey/4,fucking awesome|fa/4,world industries/4,creature/4,krooked/4,april/5,quasi/5,welcome/5,magenta/5,isle/5,sci fi fantasy/5,palace/4,sk8mafia/5"},
+{q:"Name a part of a shoe",a:"laces|shoelaces/1,sole/1,heel/1,tongue/1,toe/2,insole/2,outsole/2,midsole/3,eyelets/3,upper/3,toe box/3,collar/4,heel counter/4,aglet/4,vamp/5,welt/5,shank/5,quarter/5,toe cap/4,swoosh/4,heel tab/4"},
+{q:"Name a type of pocket",a:"back pocket/1,front pocket/1,cargo/2,chest pocket/2,coin pocket/2,kangaroo/3,zip|zipper pocket/2,patch/3,flap/3,welt/4,slash/4,hand warmer/4,watch pocket/4,ticket pocket/5,utility/4,hidden|secret pocket/3,inside pocket|inner pocket/2,phone pocket/3,hammer loop/5"},
+{q:"Name a Chicago neighborhood",a:"lincoln park/1,wicker park/1,the loop|loop/1,lakeview/2,wrigleyville/2,logan square/2,pilsen/2,hyde park/2,river north/2,west loop/2,gold coast/3,south loop/3,bucktown/3,chinatown/3,bronzeville/3,uptown/3,rogers park/3,little village/3,humboldt park/3,andersonville/4,ukrainian village/4,bridgeport/4,edgewater/4,avondale/4,englewood/3,austin/4,beverly/5,garfield park/4,old town/3,streeterville/4,ravenswood/4,albany park/5,pullman/5,boystown|northalsted/4,back of the yards/5,jefferson park/5"},
+{q:"Name a place in LA County",a:"hollywood/1,santa monica/1,venice/1,downtown|dtla/1,beverly hills/1,long beach/2,compton/2,malibu/2,pasadena/2,inglewood/2,silver lake|silverlake/3,echo park/3,koreatown|ktown/3,burbank/3,boyle heights/3,culver city/3,glendale/3,west hollywood|weho/3,highland park/4,los feliz/4,eagle rock/4,watts/4,torrance/4,el segundo/4,san pedro/4,van nuys/4,leimert park/5,frogtown|elysian valley/5,lincoln heights/5,el sereno/5,artesia/5,carson/4,gardena/4,whittier/4,pomona/4"},
+{q:"Name a food that is also a color",a:"orange/1,lime/1,cherry/1,chocolate/1,peach/2,lemon/2,plum/2,olive/2,mint/2,salmon/3,mustard/3,eggplant/3,caramel/3,honey/3,cream/2,coffee/3,tangerine/3,raspberry/3,avocado/3,mango/4,apricot/4,cinnamon/4,butter/4,vanilla/4,cocoa/4,mocha/4,pumpkin/4,tomato/4,wine/3,grape/3,banana/4,bubblegum/4,champagne/5,cantaloupe/5,ginger/5,almond/5,wheat/5,licorice/5,pistachio/5,sage/4,saffron/5"},
+{q:"Name something you wear on your head that is not a hat",a:"headband/1,bandana/1,sunglasses/2,headphones/2,hood/2,durag/2,scarf/3,hair clip/3,crown/3,wig/3,scrunchie/3,goggles/3,bonnet/3,wave cap/4,tiara/4,helmet/2,ski mask/3,hair tie/4,halo/5,earmuffs/3,veil/4,hijab/4,turban/5,visor/4,flower crown/4,shower cap/4"},
+{q:"Name a type of jacket",a:"denim jacket|jean jacket/1,leather jacket/1,bomber/1,puffer/1,windbreaker/2,varsity/2,trucker/3,parka/2,blazer/2,raincoat/2,fleece/3,track jacket/2,coach jacket/3,harrington/4,chore coat|chore jacket/4,peacoat/3,trench/3,anorak/4,shacket/4,field jacket/4,work jacket/3,moto|biker jacket/3,overshirt/4,quilted/4,sherpa/4,rain shell|shell/4,souvenir jacket|sukajan/5,m65/5,ma 1/5,barn jacket/4,cagoule/5"},
+{q:"Name a type of shirt collar",a:"polo/1,button down/1,crew neck|crewneck/2,v neck/2,spread/3,mandarin|band collar/3,camp collar|cuban collar/3,point collar/4,peter pan/4,turtleneck/2,mock neck/3,cutaway/4,club collar/5,wingtip/5,tab collar/5,sailor collar/4,johnny collar/5,henley/3,shawl collar/4,notch lapel/5,scoop neck/3"}
+];
+const TIERS=[["Miss",0],["Basic",4],["Solid",7],["Rare",11],["Grail",16],["One of one",24]];
+
+PROMPTS.push(
+{q:"Name a type of shoe",a:"sneakers/1,boots/1,sandals/1,heels/1,slides/2,flip flops/2,loafers/2,slippers/2,clogs/3,cleats/2,flats/3,mules/3,oxfords/3,chelsea boots/3,combat boots/3,platforms/3,wedges/3,mary janes/4,espadrilles/4,moccasins/4,boat shoes/4,chukkas/4,brogues/4,derbies/4,monk straps/5,creepers/4,kitten heels/4,stilettos/3,pumps/3,huaraches/4,jellies/5,work boots/3,skate shoes/3"},
+{q:"Name a famous skate spot",a:"hollywood high|hollywood 16/1,el toro/2,venice beach|venice skatepark/1,wallenberg/2,love park/2,macba/2,southbank/3,embarcadero|emb/3,pier 7/3,burnside/3,fdr/4,brooklyn banks/3,hubba hideout/3,black hubba/4,china banks/4,courthouse/4,the berrics|berrics/3,santa monica courthouse/5"},
+{q:"Name a skate video",a:"video days/1,yeah right/1,fully flared/2,mouse/2,sorry/3,baker 3/2,baker 2g/3,welcome to hell/2,menikmati/3,the search for animal chin|animal chin/2,photosynthesis/3,pretty sweet/2,mindfield/3,stay gold/3,propeller/3,dying to live/3,questionable/4,hokus pokus/4,cherry/3,blessed/4,static/5,bag of suck/5,the dc video/4"},
+{q:"Name a type of sock",a:"crew/1,ankle/1,no show/2,knee high/2,tube/2,quarter/3,compression/3,athletic/2,dress/3,wool/3,toe socks/4,grip socks/4,slipper socks/4,thigh high/4,over the knee/4,liner/5,hiking/4,fuzzy/4,heated/5"},
+{q:"Name a piece of jewelry",a:"ring/1,necklace/1,chain/1,earrings/1,bracelet/1,watch/2,grillz|grill/2,anklet/3,pendant/3,cuban link/3,tennis chain|tennis bracelet/3,studs/3,hoops/3,nose ring/3,choker/3,brooch/4,cufflinks/4,locket/4,charm/4,signet ring/4,body chain/4,tie clip/5,belly ring/4,toe ring/4,rope chain/4,beads/4,septum ring/5,ear cuff/5,pinky ring/4"},
+{q:"Name a famous fashion designer",a:"virgil abloh|virgil/1,coco chanel/1,ralph lauren/1,karl lagerfeld/2,tom ford/2,marc jacobs/2,alexander mcqueen/2,vivienne westwood/2,christian dior/2,yves saint laurent/2,calvin klein/2,tommy hilfiger/2,pharrell/2,giorgio armani/2,donatella versace/3,gianni versace/3,rick owens/3,jerry lorenzo/3,nigo/3,dapper dan/3,jeremy scott/3,michael kors/2,vera wang/3,john galliano/3,jean paul gaultier/3,miuccia prada/3,raf simons/4,demna/4,hedi slimane/4,phoebe philo/4,martin margiela/4,rei kawakubo/4,yohji yamamoto/4,issey miyake/4,hiroshi fujiwara/4,kim jones/4,matthew williams/4,jonathan anderson/4,telfar clemens|telfar/4,tremaine emory/5,james jebbia/5,shawn stussy/5,ronnie fieg/4,teddy santis/5,salehe bembury/5,tinker hatfield/4"},
+{q:"Name something at a skatepark",a:"ramp/1,rail/1,stairs/1,ledge/1,bowl/1,half pipe/1,quarter pipe/2,box|funbox/2,manual pad/3,bank/2,kicker/3,gap/3,hubba/3,pyramid/3,mini ramp/2,vert ramp/3,flat bar/3,hip/3,spine/4,euro gap/4,pole jam/4,kink rail/4,handrail/2,wallride/4,pool/3,snake run/4,curb/3,flat ground/4,bench/4,picnic table/5"},
+{q:"Name a style of sunglasses",a:"aviator/1,wayfarer/2,round/2,cat eye/2,sport/2,oversized/2,shield/3,clubmaster/3,rectangle/3,oval/3,wrap|wraparound/3,mirrored/3,polarized/3,rimless/4,butterfly/4,hexagon/4,flip up/5,tiny/4,square/2,goggle/5"},
+{q:"Name a sneaker store",a:"foot locker/1,kith/1,finish line/2,jd sports|jd/2,champs/2,undefeated/2,flight club/2,stadium goods/3,concepts/3,bodega/3,atmos/3,dtlr/3,shoe palace/3,jimmy jazz/3,end/4,sneakersnstuff|sns/4,extra butter/4,social status/4,union/4,notre/4,rsvp gallery/4,a ma maniere/4,packer/4,wish atl/5,feature/5,livestock/5,saint alfred/5,footaction/3"},
+{q:"Name an app to buy or sell clothes",a:"depop/1,ebay/1,stockx/1,goat/1,grailed/2,poshmark/2,vinted/2,mercari/3,facebook marketplace|marketplace/2,flight club/3,stadium goods/3,therealreal|the real real/3,vestiaire collective|vestiaire/4,alias/5,kicks crew/5,thredup/3,shein/2,temu/3,etsy/3,amazon/2"},
+{q:"Name a Chicago food",a:"deep dish/1,italian beef/1,chicago dog|hot dog/1,tavern style|thin crust/2,giardiniera/3,jibarito/3,maxwell street polish|polish/3,garrett popcorn|garrett/2,rainbow cone/3,malort/3,gyros/4,mother in law/5,chicken vesuvio/5,flaming saganaki|saganaki/5,harold s chicken|harolds/3,mild sauce/4,pierogi/4,tamales/4,elotes/4,tacos/4,portillos chocolate cake|chocolate cake/4"},
+{q:"Name a pro skater",a:"tony hawk/1,nyjah huston|nyjah/1,rodney mullen/2,ryan sheckler|sheckler/2,paul rodriguez|p rod/2,bam margera/2,leticia bufoni/3,chris cole/3,bob burnquist/3,steve caballero/3,christian hosoi/3,mark gonzales|gonz/3,eric koston|koston/3,daewon song/3,jamie thomas/3,andrew reynolds/3,tom penny/4,guy mariano/4,rob dyrdek/2,stevie williams/4,marc johnson/4,chad muska|muska/4,jason dill/4,tyshawn jones/3,mark suciu/4,yuto horigome/3,sky brown/3,rayssa leal/3,elissa steamer/4,ishod wair/4,nora vasconcellos/4,louie lopez/4,lance mountain/4,natas kaupas/5,jay adams/4,stacy peralta/4,tony alva/3,john cardiel/5,dylan rieder/4,kareem campbell/4,lizzie armanto/4,heath kirchart/5,dashawn jordan/5,grant taylor/5"}
+);
+
+/* deeper answer lists, merged into each prompt */
+const DEEP={};
+DEEP["Name a streetwear brand"]="ftp|fuck the population/3,represent/3,gallery dept/3,chrome hearts/3,vlone/3,eric emanuel/3,yeezy|yeezy gap/2,broken planet/3,undefeated/3,cactus jack|travis scott cactus jack/3,drew house/3,sporty and rich/3,madhappy/3,dime/3,fucking awesome/3,x large|xlarge/4,zoo york/4,phat farm/4,ksubi/4,cole buxton/4,saint michael/4,who decides war/4,bianca chandon/4,alltimers/4,cav empt|c e/4,visvim/4,sacai/4,needles/4,beams/4,fcrb|f c real bristol/4,a cold wall/4,martine rose/4,places plus faces|places faces/4,aries/4,424/4,unknown london/4,jjjjound/4,patta/4,daily paper/4,revenge/4,born x raised/4,reese cooper/4,warren lotas/4,freshjive/5,enyce/5,triple five soul/5,nahmias/5,quartersnacks/5,sky high farm/5,total luxury spa/5,nanamica/5,and wander/5,mastermind japan/5,bounty hunter/5,goodenough/5,head porter/5,arte antwerp/5,come tees/5,lqqk studio/5,mowalola/5";
+DEEP["Name a skate shoe brand"]="airwalk/3,huf footwear|huf/3,vision street wear|vision/4,puma skate/4,asics skateboarding/4,dekline/5,simple/5,duffs/5,axion/5,macbeth/5,vox/5";
+DEEP["Name a flip trick"]="nollie heelflip/3,fakie kickflip/3,fakie heelflip/3,switch kickflip/3,frontside heelflip|fs heelflip/3,backside heelflip/3,switch heelflip/4,switch tre flip/4,nollie tre flip|nollie 360 flip/4,bigflip/4,half cab kickflip|half cab flip/4,full cab flip/5,underflip/5,front foot impossible/5,360 hardflip/5,360 inward heelflip|360 inward heel/5,frontside 360 kickflip/5,triple kickflip/5,no comply flip/5,nightmare flip/5";
+DEEP["Name a grind or slide"]="frontside boardslide/2,backside boardslide/3,slappy|slappy grind/4,bennett grind/5,pivot grind/5,primo slide/5";
+DEEP["Name a part of a skateboard"]="graphic/4,rails/4,lock nut/4,ply|plies/5,veneer/5,wheel wells/5,bearing shields/5,mounting holes/5";
+DEEP["Name a sneaker brand"]="champion/4,golden goose/4,common projects/4,y 3/4,lacoste/4,and1/4,pony/4,la gear/4,heelys/4,allbirds/4,axel arigato/5,starter/5,ewing athletics|ewing/5,etonic/5,altra/5,topo/5,hi tec/5,lotto/5,kappa/5,umbro/5,superga/5,bata/5,feiyue/5,warrior/5,kangaroos/5,troop/5,mihara yasuhiro/5";
+DEEP["Name a Nike shoe"]="dunk high/2,air jordan 4|jordan 4/2,air jordan 11|jordan 11/2,sb janoski|janoski/2,blazer mid/3,free run|free/3,roshe|roshe run/3,benassi/3,air monarch|monarch/3,air max 98/4,air max 720/4,zoom spiridon|spiridon/4,air penny|penny/4,air force 1 mid/4,react element/4,shox tl/4,sb blazer/4,sb nyjah/4,daybreak/4,flyknit racer/4,kyrie/4,zoom freak|freak/4,ja 1/4,air max 93/5,air max 2090/5,air max 200/5,air humara/5,air flight 89/5,air raid/5,zoom flight 95/5,air zoom generation/5,air trainer 3/5,air tailwind/5,initiator/5,sb bruin/5,sb chron/5,air max scorpion/5,air more money/5,air woven/5,air footscape/5,sock dart/5,waffle one/5,air max bw|big window/5,sabrina/5,book 1/5";
+DEEP["Name a fabric"]="mesh/3,lace/3,pique/4,waffle knit/4,rib knit/4,sherpa/4,faux fur/4,shearling/4,vinyl/4,gore tex/4,neoprene/4,duck canvas|duck/4,bamboo/4,hemp/4,acrylic/4,viscose/4,microfiber/4,chenille/4,felt/4,burlap/4,gauze/4,herringbone/4,jacquard/5,brocade/5,lame/5,sateen/5,voile/5,georgette/5,crepe de chine/5,dupioni/5,pvc/5,madras/5,moleskin/5,melton/5,loden/5,alcantara/5,modal/5,jute/5,flax/5,oilcloth/5,tyvek/5";
+DEEP["Name a denim brand"]="calvin klein jeans|calvin klein/3,gap/3,old navy/3,american eagle/2,abercrombie/3,hollister/3,rrl/4,mother/4,paige/4,hudson/4,joes jeans|joes/4,j brand/4,re done|redone/4,agolde/4,jordache/4,gloria vanderbilt/4,tommy jeans/4,silver jeans/4,balmain/4,represent/4,who decides war/4,levis vintage clothing|lvc/5,sugar cane/5,samurai jeans|samurai/5,pure blue japan/5,oni/5,the flat head/5,3sixteen/5,unbranded/5,tellason/5,rustler/5,buffalo/5,fidelity/5,jaded london/5,our legacy/5";
+DEEP["Name a hat style"]="sun hat/3,straw hat/3,trilby/4,skull cap/4,watch cap/4,fisherman beanie/4,pom pom beanie|bobble hat/4,fez/4,golf cap/4,baker boy/5,ivy cap/5,homburg/5,aviator hat|bomber hat/5,boater/5,fascinator/5,pillbox/5,kepi/5,jockey cap/5,6 panel/5,nylon cap/5,corduroy cap/5,patrol cap|military cap/5,tam/5";
+DEEP["Name a pant fit"]="mom jeans|mom/3,high waisted/3,low rise/3,bell bottom/3,athletic/4,boyfriend/4,dad jeans/4,mid rise/4,capri/4,work pant/4,painter/4,culottes/5,palazzo/5,harem/5,carrot/5,skate fit/5,bondage/5";
+DEEP["Name a pattern"]="stars/3,hearts/3,buffalo check|buffalo plaid/3,tiger stripe/4,tortoiseshell/4,ombre/4,gradient/4,aztec/4,tribal/4,marble/4,splatter/4,monogram/4,logo print/4,digital camo/5,desert camo/5,windowpane/5,glen check|glen plaid/5,prince of wales/5,pied de poule/5,greek key/5,quatrefoil/5,harlequin/5,madras/5,psychedelic/5,bape camo/5,baroque/5,chalk stripe/5,bengal stripe/5,breton stripe/5,awning stripe/5,basketweave/5,liberty print/5";
+DEEP["Name a luxury fashion house"]="ferragamo|salvatore ferragamo/3,christian louboutin|louboutin/3,cartier/3,tiffany/3,ralph lauren/3,coach/3,moncler/3,goyard/4,zegna|ermenegildo zegna/4,loro piana/4,brunello cucinelli/4,jimmy choo/4,manolo blahnik/4,bvlgari|bulgari/4,van cleef and arpels|van cleef/4,max mara/4,missoni/4,roberto cavalli/4,amiri/4,mugler/4,carolina herrera/4,oscar de la renta/4,kate spade/4,jacquemus/4,thom browne/4,stone island/4,chrome hearts/4,berluti/5,brioni/5,bally/5,tods/5,roger vivier/5,etro/5,emilio pucci|pucci/5,courreges/5,schiaparelli/5,rabanne|paco rabanne/5,nina ricci/5,alaia/5,dries van noten/5,ann demeulemeester/5,maison kitsune/5,sandro/5,isabel marant/5,proenza schouler/5,delvaux/5";
+
+DEEP["Name a skateboard company"]="dgk/3,foundation/4,almost/4,dogtown/4,vision/4,alltimers/4,dime/4,sector 9/4,carver/4,landyachtz/4,darkstar/5,mystery/5,blueprint/5,jart/5,evisen/5,glue/5,frog/5,there/5,limosine/5,bronze 56k|bronze/5,yardsale/5,5boro/5,hopps/5,stereo/5,new deal/5,h street/5,santa monica airlines|sma/5,g and s/5,sims/5,hosoi/5,black label/5,consolidated/5,heroin/5,arbor/5,z flex/5,loaded/5,madness/5,pizza skateboards|pizza/5,thank you/5,wknd/5";
+DEEP["Name a part of a shoe"]="tread/3,pull tab/4,sockliner/4,footbed/4,arch support/4,air unit|air bubble/4,lining/4,padding/4,velcro|hook and loop/4,buckle/4,zipper/4,stitching/4,logo/4,traction/4,lace lock|lace loop/5,foxing/5,mudguard/5,eyestay/5,tongue tag/5,toe spring/5,throat/5,sole plate/5,lugs/5,dubrae|lace dubrae|deubre/5";
+DEEP["Name a type of pocket"]="hip pocket/4,thigh pocket/4,card pocket/4,key pocket/4,stash pocket/4,jetted/5,bellows/5,map pocket/5,pen pocket/5,ruler pocket|rule pocket/5,sleeve pocket/5,pass pocket/5,fob pocket/5,cash pocket/5,drop pocket/5,seam pocket|in seam pocket/5,vertical pocket/5,besom/5,napoleon pocket/5,media pocket/5";
+DEEP["Name a Chicago neighborhood"]="fulton market/3,west town/4,lincoln square/4,north center/4,roscoe village/4,irving park/4,portage park/4,kenwood/4,woodlawn/4,south shore/4,chatham/4,roseland/4,printers row/4,greektown/4,little italy/4,south lawndale/4,near north side/5,river west/5,east village/5,noble square/5,norwood park/5,edison park/5,sauganash/5,west ridge/5,north park/5,forest glen/5,mayfair/5,dunning/5,montclare/5,belmont cragin/5,hermosa/5,galewood/5,north lawndale/5,douglas/5,oakland/5,auburn gresham/5,washington park/5,grand boulevard/5,greater grand crossing/5,south chicago/5,hegewisch/5,east side/5,morgan park/5,mount greenwood/5,ashburn/5,chicago lawn/5,marquette park/5,gage park/5,brighton park/5,mckinley park/5,archer heights/5,garfield ridge/5,clearing/5,west elsdon/5,west lawn/5,armour square/5,canaryville/5,university village/5,goose island/5,cabrini green/5,sheridan park/5,buena park/5,bowmanville/5,budlong woods/5,west humboldt park/5";
+DEEP["Name a place in LA County"]="westwood/3,bel air/3,sherman oaks/3,north hollywood|noho/3,east la|east los angeles/3,redondo beach/3,hermosa beach/3,manhattan beach/3,crenshaw/3,fairfax/3,little tokyo/3,arts district/3,calabasas/3,brentwood/4,encino/4,studio city/4,reseda/4,northridge/4,woodland hills/4,altadena/4,south pasadena/4,alhambra/4,monterey park/4,san gabriel/4,el monte/4,west covina/4,montebello/4,huntington park/4,south gate/4,bellflower/4,downey/4,norwalk/4,cerritos/4,lakewood/4,palos verdes/4,hawthorne/4,marina del rey/4,baldwin hills/4,mid city/4,miracle mile/4,hancock park/4,chinatown/4,skid row/4,fashion district/4,olvera street/4,catalina island|catalina/4,santa clarita/4,pacific palisades/4,century city/4,toluca lake/5,chatsworth/5,canoga park/5,tarzana/5,sylmar/5,pacoima/5,sun valley/5,tujunga/5,la canada flintridge/5,rosemead/5,covina/5,diamond bar/5,walnut/5,rowland heights/5,hacienda heights/5,la puente/5,bell gardens/5,lynwood/5,paramount/5,signal hill/5,lawndale/5,westchester/5,playa del rey/5,playa vista/5,mar vista/5,palms/5,hyde park/5,view park/5,ladera heights/5,exposition park/5,university park/5,larchmont/5,atwater village/5,glassell park/5,mount washington/5,cypress park/5,lancaster/5,palmdale/5,agoura hills/5,hidden hills/5,topanga/5,sawtelle/5,beverlywood/5,wilmington/5,harbor city/5,lomita/5,rancho palos verdes/5,dogtown/5";
+DEEP["Name a food that is also a color"]="burgundy/3,blueberry/4,strawberry/4,watermelon/4,espresso/4,eggshell/4,carrot/4,cranberry/4,pea green|pea/4,matcha/4,oatmeal/4,chili|chili pepper/4,chestnut/4,hazelnut/4,walnut/4,cotton candy/4,toffee/5,butterscotch/5,latte/5,cappuccino/5,eggnog/5,squash/5,beet|beetroot/5,grapefruit/5,kiwi/5,guacamole/5,clementine/5,persimmon/5,pomegranate/5,fig/5,raisin/5,prune/5,mulberry/5,blackberry/5,boysenberry/5,shrimp/5,lobster/5,mushroom/5,truffle/5,biscuit/5,nutmeg/5,paprika/5,jalapeno/5,curry/5,turmeric/5,ketchup/5,maple/5,molasses/5,peanut/5,coconut/5,marshmallow/5,sherbet/5,merlot/5,cabernet/5,melon/5,honeydew/5,aubergine/5,basil/5,celery/5,cucumber/5";
+DEEP["Name something you wear on your head that is not a hat"]="glasses/3,headscarf/4,ear warmers/4,sweatband/4,claw clip/4,cat ears/4,headlamp/4,headset/4,airpods/4,earbuds/4,balaclava/4,headdress/4,hair net/5,hair pin/5,bobby pins/5,barrette/5,alice band/5,circlet/5,laurel wreath/5,antlers/5,bunny ears/5,devil horns/5,eye patch/5,monocle/5,mantilla/5,kerchief/5,snood/5";
+DEEP["Name a type of jacket"]="letterman/3,down jacket/3,nuptse/3,corduroy jacket/4,suede jacket/4,shearling jacket/4,aviator jacket|flight jacket/4,gilet|vest/4,poncho/4,cropped jacket/4,overcoat/4,racing jacket/4,sport coat/4,shirt jacket|flannel jacket/4,military jacket/4,softshell/5,hardshell/5,tech jacket/5,cape/5,bolero/5,topcoat/5,duffle coat/5,car coat/5,mackintosh|mac/5,nascar jacket/5,stadium jacket/5,dugout jacket/5,safari jacket/5,norfolk jacket/5,smoking jacket/5,tuxedo jacket|dinner jacket/5,nehru jacket/5,detroit jacket/5,n3b/5,deck jacket/5,tanker jacket/5";
+DEEP["Name a type of shirt collar"]="cowl neck/4,boat neck/4,halter/4,square neck/4,stand collar/4,high neck/4,off the shoulder/4,collarless/4,eton collar/5,bertha collar/5,jabot/5,sweetheart/5,funnel neck/5,rib collar/5,semi spread/5,hidden button down/5,convertible collar/5,keyhole/5";
+DEEP["Name a type of shoe"]="hiking boots/3,rain boots|wellies/3,cowboy boots/3,ankle boots/3,running shoes/3,trainers/3,high tops/3,slip ons/3,wingtips/4,penny loafers/4,desert boots/4,snow boots/4,motorcycle boots/4,riding boots/4,knee high boots/4,booties/4,duck boots/4,ballet flats/4,bowling shoes/4,golf shoes/4,low tops/4,tabi/4,court shoes/5,slingbacks/5,peep toes/5,gladiator sandals/5,driving shoes/5,thigh high boots/5,jodhpur boots/5,waders/5,pointe shoes/5,tap shoes/5,sock shoes/5,geta/5,zori/5";
+
+DEEP["Name a famous skate spot"]="pulaski/4,leap of faith/4,carlsbad gap/4,wilshire rail|wilshire 12/4,tompkins square park|tompkins/4,skatepark of tampa|tampa/4,gonz gap/5,clipper ledges/5,3rd and army/5,lyon 25/5,kulturforum/5,marseille bowl/5,washington square park/5,les coleman|les skatepark/5,grant park/5,wilson skatepark/5,logan boulevard skatepark/5,la republique|republique/5";
+DEEP["Name a skate video"]="dogtown and z boys/3,lords of dogtown/3,mid90s/3,rubbish heap/4,the end/4,jump off a building/4,gleaming the cube/4,thrashin/4,411vm|411 video magazine/4,the deathwish video/4,true/4,hot chocolate/4,king of the road/4,sight unseen/5,chomp on this/5,fulfill the dream/5,misled youth/5,cold war/5,new blood/5,baker bootleg/5,bake and destroy/5,modus operandi/5,etnies high 5/5,mosaic/5,goldfish/5,las nueve vidas de paco/5,second hand smoke/5,candyland/5,chronicles/5,nothing but the truth/5,headbanger/5,free smoke/5,not a skate video/5,american terrorist/5";
+DEEP["Name a type of sock"]="boot socks/4,argyle socks/4,running socks/4,novelty socks/4,nike elite socks|elites/4,slouch socks/4,calf socks|mid calf/4,footies|footie/4,ski socks/5,sheer socks/5,frilly socks|lace socks/5,fishnet/5,tabi socks|split toe/5,diabetic socks/5,cushioned/5,bamboo socks/5,cashmere socks/5,merino socks/5,christmas socks/5,scrunch socks/5";
+DEEP["Name a piece of jewelry"]="bangle/3,cuff/3,crucifix|cross/3,pearls|pearl necklace/3,wedding ring|wedding band/2,engagement ring/2,tennis necklace/4,lip ring/4,eyebrow ring/4,tongue ring/4,plugs|gauges/4,nameplate|nameplate necklace/4,dog tags/4,rosary/4,class ring/4,promise ring/4,mood ring/4,friendship bracelet/4,charm bracelet/4,puka shells|puka shell necklace/4,lapel pin|pin/4,franco chain/5,figaro chain/5,box chain/5,herringbone chain/5,snake chain/5,huggies/5,drop earrings/5,chandelier earrings/5,industrial piercing/5,bolo tie/5,money clip/5,pocket watch/5";
+DEEP["Name a famous fashion designer"]="kanye west|ye/3,alexander wang/3,stella mccartney/4,victoria beckham/4,tyler the creator/4,alessandro michele/4,paul smith/4,thierry mugler/4,halston/4,betsey johnson/4,zac posen/4,heron preston/4,mike amiri/4,jeff staple|staple/4,eric emanuel/4,helmut lang/4,jil sander/4,elsa schiaparelli/4,cristobal balenciaga/4,hubert de givenchy/4,pierre cardin/4,guccio gucci/4,salvatore ferragamo/4,christian louboutin/3,manolo blahnik/4,jimmy choo/4,simon porte jacquemus|jacquemus/4,jun takahashi/5,chitose abe/5,junya watanabe/5,kansai yamamoto/5,kenzo takada/5,takahiro miyashita/5,grace wales bonner|wales bonner/5,samuel ross/5,kerby jean raymond/5,aurora james/5,christopher john rogers/5,sabato de sarno/5,daniel lee/5,pierpaolo piccioli/5,maria grazia chiuri/5,sarah burton/5,nicolas ghesquiere/5,marine serre/5,glenn martens/5,ozwald boateng/5,hussein chalayan/5,azzedine alaia/5,bill blass/5,geoffrey beene/5,norma kamali/5,anna sui/5,isaac mizrahi/5,jason wu/5,prabal gurung/5,phillip lim/5,rhuigi villasenor/5,nigel cabourn/5,yoon ahn/5,kiko kostadinov/5,craig green/5,dries van noten/5,ann demeulemeester/5,walter van beirendonck/5,gianfranco ferre/5,andre courreges/5,paco rabanne/5,thomas burberry/5,mario prada/5";
+DEEP["Name something at a skatepark"]="coping/4,deck/4,transition|tranny/4,drop in/4,grind box/4,stair set/4,lip/5,extension/5,bump to bar/5,a frame/5,step up/5,volcano/5,roll in/5,pump bump/5,vert wall/5,clamshell/5,sub box/5,wedge/5,jersey barrier/5,planter/5";
+DEEP["Name a style of sunglasses"]="tinted/4,heart shaped/4,visor sunglasses/5,flat top/5,browline/5,keyhole bridge/5,teardrop/5,clip ons/5,blades/5,matrix/5,y2k/5,steampunk/5,star shaped/5,gradient lens/5,colored lens/5,navigator/5,geometric/5,semi rimless|half rim/5";
+DEEP["Name a sneaker store"]="dicks|dicks sporting goods/3,nike store|nike/2,adidas store|adidas/3,eastbay/4,villa/4,hibbett/4,nordstrom/4,size/4,bait/4,nice kicks/4,sneaker politics/5,kicks lounge/5,laced up/5,shoe city/5,culture kings/5,offspring/5,slam jam/5,solebox/5,overkill/5,afew/5,sole fly/5,blends/5,west nyc/5,bows and arrows/5,lapstone and hammer|lapstone/5,oneness/5,premier/5";
+DEEP["Name an app to buy or sell clothes"]="ssense/3,asos/3,zara/3,h and m|hm/3,snkrs|nike app/3,tiktok shop/3,instagram/3,offerup/3,farfetch/4,mr porter/4,net a porter/4,nordstrom/4,uniqlo/4,adidas confirmed|confirmed/4,curtsy/4,whatnot/4,craigslist/4,laced/5,tradesy/5,the hunt/5,letgo/5,kidizen/5,rebag/5,fashionphile/5,1stdibs/5,buyee|yahoo auctions/5,2nd street|second street/5";
+DEEP["Name a Chicago food"]="portillos/3,combo|beef and sausage/4,pizza puff/4,rib tips/4,hot links/4,stuffed pizza/4,pan pizza/4,italian ice|lemon ice/4,vienna beef/4,lou malnatis/4,giordanos/4,gym shoe|jim shoe/5,big baby/5,elis cheesecake/5,fannie may/5,frango mints/5,superdawg/5,als beef/5,pequods/5,home run inn/5,jims original/5,paczki/5,kolache/5,cheezborger|billy goat burger/5,breaded steak sandwich/5,taffy grapes/5";
+DEEP["Name a pro skater"]="danny way/3,luan oliveira/4,shane oneill/4,sean malto/4,torey pudwill/4,theotis beasley/4,nakel smith/4,jerry hsu/4,brian anderson/4,andy macdonald/4,bucky lasek/4,mike vallely|mike v/4,jim greco/4,arto saari/4,anthony van engelen|ave/4,jamie foy/4,jagger eaton/4,kyle walker/4,jason lee/4,ray barbee/5,mike carroll/5,rick howard/5,keenan milton/5,pj ladd/5,brandon westgate/5,jake johnson/5,alex olson/5,neen williams/5,chris joslin/5,aurelien giraud/5,kelvin hoefler/5,pedro barros/5,cory juneau/5,heimana reynolds/5,zion wright/5,manny santiago/5,ryan decenzo/5,felipe gustavo/5,austyn gillette/5,sage elsesser/5,kevin kowalski/5,chris haslam/5,colin mckay/5,rune glifberg/5,pierre luc gagnon|plg/5,sandro dias/5,tas pappas/5,ben pappas/5,mark appleyard/5,ali boulala/5,lizard king/5,andrew allen/5,erik ellington/5,dustin dollin/5,jeremy wray/5,josh kalis/5,brian wenning/5,elijah berle/5,curren caples/5,alexis sablone/5,vanessa torres/5,alana smith/5,poppy starr olsen/5,momiji nishiya/5,coco yoshizawa/5,tom schaar/5,pat duffy/5,tony trujillo/5,jason jessee/5,frankie hill/5,matt hensley/5,steve berra/5,mason silva/5,miles silvas/5,franky villani/5,tiago lemos/5,gustavo ribeiro/5,giovanni vianna/5,antwuan dixon|antwaun dixon|antwan dixon|antwuan|antwaun|antwan/3,kader sylla/4,sean pablo|sean pablo murphy/4,rowan zorilla/4,aidan mackey/4,gino iannucci/4,ben kadow/5,zion effs/5,caleb barnett/5,kevin bradley/5,beatrice domond/5,jamahia robinson/5,myquel haddox|quel haddox/5,isaiah stines/5,tyler chew/5,noah singleton/5,julian gault/5,kevin pierre louis/5,kendal toliver/5,chris drysen/5,jose caban/5,zay oliver/5,deven wharton/5,gabriel ferrero spenser/5,marquint brooks/5,anthony ferguson/5";
+
+/* batch 4: going for hundreds */
+const add=(q,s)=>{DEEP[q]=(DEEP[q]?DEEP[q]+',':'')+s};
+add("Name a streetwear brand","brixton/3,fuct/3,heron preston/3,odd future/3,ripndip|rip n dip/3,teddy fresh/3,vetements/3,stone island/3,dickies/3,von dutch/3,ed hardy/3,acronym/4,alpha industries/4,ambush/4,black scale/4,by parra/4,clot/4,diet starts monday/4,dover street market/4,enfants riches deprimes|erd/4,hidden ny|hidden/4,honor the gift/4,jungles/4,kidsuper/4,le fleur/4,misbhv/4,mnml/4,noon goons/4,only ny/4,pink dolphin/4,polar skate co/4,primitive/4,pyrex vision|pyrex/4,rassvet/4,real bad man/4,reigning champ/4,rowing blazers/4,sicko/4,stampd/4,sugarhill/4,thisisneverthat/4,wacko maria/4,we11done/4,alyx|1017 alyx 9sm/4,cross colours/4,g unit/4,apple bottoms/4,baby phat/4,coogi/4,girbaud|marithe francois girbaud/4,kangol/4,ben davis/4,affliction/4,hood by air|hba/4,erl/4,nautica/4,dgk/4,all gone/5,applebum/5,better gift shop/5,blvck/5,coney island picnic/5,dark seas/5,deadline/5,dertbag/5,elwood/5,emotionally unavailable/5,felt/5,garbage tv/5,hypland/5,i love ugly/5,injured generation/5,lazy oaf/5,liberaiders/5,midnight studios/5,minus two/5,mostly heard rarely seen/5,nasaseasons|nasa seasons/5,nicce/5,norse projects/5,paradise nyc/5,pass port/5,pop trading company/5,post archive faction/5,rokit/5,sinclair/5,smoke rise/5,soulland/5,tired/5,uniform experiment/5,wasted youth/5,white mountaineering/5,wood wood/5,4hunnid/5,3paradis/5,pnb nation/5,mecca/5,christian audigier/5,rock and republic/5,been trill/5,publish brand/5,rebel8/5,akoo/5,88rising/5,6pm/5");
+add("Name a sneaker brand","balenciaga/4,golden goose/4,veja/4,new balance/1,a bathing ape|bape sta/4,clarks/4,timberland/3,dr martens|doc martens/3,birkenstock/4,crocs/3,ugg/4,camper/4,vibram/5,keen/5,teva/5,chaco/5,merrell/4,columbia/5,the north face/4,salomon/3,arcteryx/5,inov 8/5,nobull/5,newton/5,karhu/5,tretorn/5,spring court/5,novesta/5,moon star/5,diemme/5,last resort/5,etnies/4,dc shoes/4,emerica/5,lakai/5,osiris/5,supra/4,heelys/4,british knights/5,lugz/5,fubu/5,and1/4,shaq|dunkman/5,peak/5,xtep/5,361 degrees/5,anta/5,li ning/5,qiaodan/5,erke/5,bata/5,jordan|air jordan/1");
+add("Name a Nike shoe","air max 1 86|air max 86/5,air max 90 futura/5,air max 95 og/5,air max sndr/5,air max dn/4,air max pulse/5,air max excee/5,air max sc/5,air max ltd/5,air max 2017/5,air max zero/5,air max 1 premium/5,air vapormax plus/4,air vapormax 2023/5,air zoom alphafly|alphafly/4,vaporfly/4,zoom fly/5,invincible run|invincible/4,structure/5,winflo/5,revolution/5,downshifter/5,tanjun/4,court vision/4,court legacy/5,court borough/5,ebernon/5,blazer low/3,blazer 77/4,dunk sb low/3,dunk disrupt/5,dunk scrap/5,air force 1 shadow/4,air force 1 sage/5,air force 1 07|af1 07/3,air force 1 lv8/5,air force 1 high/3,terminator/5,air ship/5,air jordan 2|jordan 2/4,air jordan 3|jordan 3/2,air jordan 5|jordan 5/3,air jordan 6|jordan 6/3,air jordan 7|jordan 7/4,air jordan 8|jordan 8/4,air jordan 9|jordan 9/4,air jordan 10|jordan 10/4,air jordan 12|jordan 12/3,air jordan 13|jordan 13/3,air jordan 14|jordan 14/4,air jordan 23|jordan 23/5,air jordan 1 low|jordan 1 low/2,air jordan 1 mid|jordan 1 mid/3,air jordan 4 retro/4,air jordan 11 low/4,jordan max aura/5,jordan stadium 90/5,jumpman/5,zoom kobe 6|kobe 6/4,kobe 5/4,kobe 8/5,kobe 4/5,lebron 20/5,lebron witness/5,kd 4/5,kd 16/5,kyrie 4/5,pg|paul george/5,giannis immortality/5,gt cut/5,gt jump/5,hyperdunk/4,zoom hyperfuse/5,air foamposite one/4,air flightposite/5,air more uptempo 96/5,air max 2 cb 94|cb 94/5,air barkley/5,air diamond turf/5,air max 97 silver bullet|silver bullet/5,zoom vomero 5|vomero 5/3,pegasus 2000|pegasus 2k5/5,v2k run/4,p 6000/4,air max portal/5,shox r4/4,shox tl nova/5,air presto mid/5,huarache run/5,air rift breathe/5,air moc/5,acg mountain fly/5,acg air mada/5,acg zoom gaiadome/5,acg lowcate/5,air max goadome|goadome/5,sfb/5,sb dunk high/4,sb zoom blazer/5,sb force 58/5,sb ishod/5,sb day one/5,sb shane/5,sb vertebrae/5,sb alleyoop/5,sb stefan janoski/4,sb koston/5,sb p rod|p rod/5,sb omar salazar/5,sb gato/5,lunar force 1/5,air force 1 low/2,cortez nylon/5,cortez leather/5,killshot 2/3,blazer phantom/5,offline/5,calm slide/4,victori one/5,benassi jdi/4,air max cirro/5");
+add("Name a luxury fashion house","louis vuitton|lv/1,givenchy/3,celine/4,hermes/2,dior homme/4,lanvin/5,kenzo/4,balmain/4,tom ford/4,dsquared2|dsquared/4,philipp plein/4,off white/4,palm angels/4,fear of god/4,versace/2,moschino/4,just cavalli/5,elie saab/5,zuhair murad/5,giambattista valli/5,oscar de la renta/4,vera wang/4,marchesa/5,badgley mischka/5,reem acra/5,naeem khan/5,monique lhuillier/5,j mendel/5,akris/5,bottega/3,loewe/4,the row/5,khaite/5,toteme/5,ganni/5,chloe/4,see by chloe/5,miu miu/4,marni/5,sportmax/5,blumarine/5,ermanno scervino/5,alberta ferretti/5,philosophy di lorenzo serafini/5,msgm/5,n21/5,no 21/5,acne studios/4,a p c/5,ami paris|ami/4,maison margiela|margiela/4,mm6/5,y project/5,vtmnts/5,coperni/5,casablanca/4,wales bonner/5,bode/5,lemaire/5,sacai/4,undercover/5,junya watanabe/5,comme des garcons play/5,kapital/5,visvim/5,needles/5,auralee/5,ralph lauren purple label/5,canali/5,kiton/5,cesare attolini/5,isaia/5,corneliani/5,boglioli/5,lardini/5,tom ford/4,dunhill|alfred dunhill/5,gieves and hawkes/5,anderson and sheppard/5,huntsman/5,turnbull and asser/5,charvet/5,lanvin/5,longchamp/4,mcm/4,furla/5,michael kors/4,tory burch/4,marc jacobs/4,stella mccartney/4,alexander wang/4,phillip lim/5,proenza schouler/5,altuzarra/5,gabriela hearst/5,jason wu/5,prabal gurung/5,christopher kane/5,erdem/5,simone rocha/5,jw anderson/4,molly goddard/5,richard quinn/5,roksanda/5,mulberry/4,smythson/5,asprey/5,graff/5,chopard/5,piaget/5,boucheron/5,chaumet/5,mikimoto/5,harry winston/5,david yurman/4,messika/5,pomellato/5,de beers/5");
+add("Name a skateboard company","girl/2,chocolate/3,baker/2,toy machine/3,flip/3,anti hero/3,santa cruz/1,powell peralta/2,element/1,zero/2,plan b/2,real/3,deathwish/3,primitive/3,welcome/5,april/5,quasi/5,hockey/4,polar/4,fa/4,krooked/4,creature/4,enjoi/3,blind/3,birdhouse/2,world industries/4,alien workshop/4,habitat/4,zoo york/4,dgk/3,foundation/4,almost/4,toy machine/3,cliche/5,sk8mafia/5,shorty s|shortys/5,chapman/5,black label/5,think/5,stereo/5,blueprint/5,palace/4,supreme/4,bronze/5,fucking awesome/3,hopps/5,yardsale/5,magenta/5,isle/5,poetic collective/5,sci fi fantasy/5,there/5,glue/5,frog/5,limosine/5,umbro? no".replace(/,umbro\? no/,""));
+add("Name a skateboard company","5boro/5,heroin/5,evisen/5,witchcraft/5,carpet company|carpet/5,the killing floor/5,uma landsleds|uma/5,traffic/5,madness/5,pizza/5,wknd/5,new balance numeric? no".replace(/,new balance numeric\? no/,""));
+add("Name a skateboard company","venture/4,independent|indy/3,thunder/4,ace/5,tensor/5,royal/5,krux/5,grind king/5,silver/5,theeve/5,bones/3,spitfire/3,ricta/4,oj wheels|oj/5,pig wheels|pig/5,autobahn/5,satori/5,haze/5,bones swiss/4,mob grip/4,jessup/5,grizzly/4,shake junt/5,diamond/5");
+add("Name a pro skater","mike mo capaldi|mikemo/4,geoff rowley/4,tommy guerrero/4,jeff grosso/4,ed templeton/4,evan smith/4,dennis busenitz/4,terry kennedy/4,jaws|aaron homoki/4,stevie perez/5,ryan lay/5,raven tershy/5,tony tave/5,dan lu/5,greg lutzka/5,sean sheffey/5,julien stranger/5,mike mcgill/5,ray underhill/5,per welinder/5,kevin staab/5,neil blender/5,christian fletcher/5,duane peters/5,omar salazar/5,nestor judkins/5,chris pastras/5,javier sarmiento/5,josh harmony/5,marisa dal santo/5,lacey baker/5,nicole hause/5,samarria brevard/5,mariah duran/5,leo baker/5,cher strauberry/5,brighton zeuner/5,annie guglia/5,jenn soto/5,fabiana delfino/5,una farrar/5,daniel lutheran/5,spencer hamilton/5,milton martinez/5,raney beres/5,kyonosuke yamashita/5,sora shirai/5,ginwoo onodera/5,kokona hiraki/5,misugu okamoto/5,yndiara asp/5,keegan palmer/5,tom knox/5,cyrus bennett/5,ryan townley/5,max palmer/5,breana geering/5,nick michel/5,marius syvanen/5,vincent milou/5,lucien clarke/5,blondey mccoy/5,chewy cannon/5,olly todd/5,nick jensen/5,tom asta/5,ben raybourn/5,rick mccrank/5,tj rogers/5,john fitzgerald/5,chima ferguson/5,jake anderson/5,clive dixon/5,justin brock/5,boo johnson/5,kevin romar/5,zered bassett/5,bobby worrest/5,diego najera/5,willy santos/5,wade desarmo/5,marquise henry/5,darrell stanton/5");
+</script>
+<script>
+
+{
+const $=i=>document.getElementById(i);
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,'and').replace(/[^a-z0-9]/g,'');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FIX={"harold s chicken":"Harold's Chicken","awake ny":"Awake NY","lrg":"LRG","alexander mcqueen":"Alexander McQueen","apc":"A.P.C.","dtlr":"DTLR","jd sports":"JD Sports","g star":"G-Star","k swiss":"K-Swiss","dc":"DC","es":"éS","dvs":"DVS","kd":"KD","acg":"ACG","p 6000":"P-6000","v2k":"V2K","5 0":"5-0","50 50":"50-50","fdr":"FDR","macba":"MACBA","wtaps":"WTAPS","off white":"Off-White","sp5der":"Sp5der","carhartt wip":"Carhartt WIP","ag":"AG","levis":"Levi's","7 for all mankind":"7 For All Mankind","rag and bone":"Rag & Bone","dolce and gabbana":"Dolce & Gabbana","hermes":"Hermès","celine":"Celine","chloe":"Chloé","comme des garcons":"Comme des Garçons","a ma maniere":"A Ma Maniére","rsvp gallery":"RSVP Gallery","sneakersnstuff":"Sneakersnstuff","stockx":"StockX","goat":"GOAT","therealreal":"The RealReal","thredup":"thredUP","ebay":"eBay","air max plus":"Air Max Plus","mother in law":"Mother-in-Law","portillos chocolate cake":"Portillo's Chocolate Cake","10 deep":"10 Deep","la":"LA","hollywood high":"Hollywood High","huf":"HUF","obey":"OBEY","bape":"BAPE","assc":"ASSC","nb numeric":"NB Numeric","new balance numeric":"New Balance Numeric","nike sb":"Nike SB","the dc video":"The DC Video","baker 2g":"Baker 2G","v neck":"V-Neck","t1":"T1"};
+Object.assign(FIX,{"y 3":"Y-3","pvc":"PVC","rrl":"RRL","fcrb":"FCRB","dgk":"DGK","n3b":"N-3B","x large":"X-Large","a cold wall":"A-Cold-Wall*","gore tex":"Gore-Tex","411vm":"411VM","mid90s":"Mid90s","snkrs":"SNKRS","ssense":"SSENSE","asos":"ASOS","h and m":"H&M","1stdibs":"1stDibs","2nd street":"2nd Street","3sixteen":"3sixteen","j brand":"J Brand","re done":"RE/DONE","agolde":"AGOLDE","and1":"AND1","la gear":"LA Gear","hi tec":"Hi-Tec","bvlgari":"Bvlgari","jjjjound":"JJJJound","424":"424","5boro":"5Boro","wknd":"WKND","lou malnatis":"Lou Malnati's","giordanos":"Giordano's","pequods":"Pequod's","portillos":"Portillo's","als beef":"Al's Beef","jims original":"Jim's Original","elis cheesecake":"Eli's Cheesecake","dicks":"Dick's","joes jeans":"Joe's Jeans","levis vintage clothing":"Levi's Vintage Clothing","shane oneill":"Shane O'Neill","tyler the creator":"Tyler, The Creator","dc":"DC","3rd and army":"3rd and Army","kulturforum":"Kulturforum","the end":"The End","true":"True","tods":"Tod's","ksubi":"Ksubi","lame":"Lamé","lqqk studio":"LQQK Studio","ftp":"FTP"});
+const cap=s=>FIX[s]||s.replace(/\b\w/g,c=>c.toUpperCase()).replace(/\bSb\b/g,'SB').replace(/\bAj\b/g,'AJ');
+const NAMES=["Miss","Basic","Fresh","Rare","Grail"],PTS=[0,10,25,50,100],SQ=["⬛","⬜","🟦","🟪","🟧"];
+const PER_DAY=5,SECS=20;
+
+/* answer bank: starter tiers 1 to 5 fold into 4 tiers */
+const BANK=PROMPTS.map(p=>{const map=new Map(),list=[];(p.a+(DEEP[p.q]?','+DEEP[p.q]:'')).split(',').forEach(e=>{const [names,t]=e.split('/');const al=names.split('|');const show=cap(al[0]);if(list.some(x=>x.show===show))return;const o={show,raw:+t,tier:0};list.push(o);al.forEach(x=>{const k=norm(x);if(k&&!map.has(k))map.set(k,o)})});
+ /* rarity by number of answers: rank every answer from most common to rarest.
+    Basic is the most common 60% of answers, Fresh the next 35%, Rare only 4.5%, and Grail is always the 2 rarest. */
+ const ord=list.map((_,i)=>i).sort((a,b)=>list[b].raw-list[a].raw||b-a);
+ const N=list.length,nRare=Math.max(1,Math.round(N*.045)),nFresh=Math.round(N*.35);
+ ord.forEach((i,r)=>{list[i].tier=r<2?4:r<2+nRare?3:r<2+nRare+nFresh?2:1});
+ /* starter estimate of how many players say each answer, until real answers are counted */
+ const W=[0,30,6,1,.5,.25];const tot=list.reduce((s,o)=>s+W[Math.min(5,o.raw)||3],0);
+ list.forEach(o=>o.pct=Math.max(.01,100*W[Math.min(5,o.raw)||3]/tot)*(o.tier===4?.5:1));
+ return{q:p.q,map,list}});
+function lev(a,b){/* edits between two words, a swapped pair of letters counts as one */const m=a.length,n=b.length;if(Math.abs(m-n)>3)return 9;const d=[];for(let i=0;i<=m;i++){d[i]=[i];for(let j=1;j<=n;j++)d[i][j]=i?0:j}for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){const c=a[i-1]===b[j-1]?0:1;d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[m][n]}
+function judge(pi,raw){const k=norm(raw);if(!k)return null;const m=BANK[pi].map;if(m.has(k))return m.get(k);
+ /* close spellings */
+ const lim=k.length>=12?3:k.length>=7?2:k.length>=4?1:0;if(lim){let best=null,bd=9;for(const [key,v] of m){const d=lev(k,key);if(d<bd){bd=d;best=v}}if(bd<=lim)return best}
+ /* answer said inside a longer phrase, like "the supreme brand" */
+ let hit=null,hl=0;for(const [key,v] of m){if(key.length>=4&&k.includes(key)&&key.length>hl){hit=v;hl=key.length}}if(hit)return hit;
+ /* start of a longer answer, like "cactus plant" */
+ if(k.length>=5){const s=[...new Set([...m].filter(([key])=>key.startsWith(k)).map(([,v])=>v))];if(s.length===1)return s[0]}
+ return null}
+
+/* daily set: same five for everyone, by Pacific date */
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+/* the first 34 prompts are shuffled once. Prompts added later go to the end in the order they were added, so days already scheduled never change */
+const BASE=34;const R=mulberry(20261219);const ORDER=BANK.map((_,i)=>i).slice(0,BASE);for(let i=ORDER.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[ORDER[i],ORDER[j]]=[ORDER[j],ORDER[i]]}for(let i=BASE;i<BANK.length;i++)ORDER.push(i);
+function chiDate(d=new Date()){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles'}).format(d)}
+function dayNum(){const [y,m,d]=chiDate().split('-').map(Number);return Math.max(1,Math.round((Date.UTC(y,m-1,d)-Date.UTC(2026,11,19))/864e5)+1)}
+function dailyList(n){return Array.from({length:PER_DAY},(_,i)=>ORDER[((n-1)*PER_DAY+i)%ORDER.length])}
+
+/* saved progress, this browser only */
+function load(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let DAYS=load('dc_days',{});
+
+let G=null,timer=null;
+function show(id){['home','play','done'].forEach(s=>$(s).hidden=s!==id);window.scrollTo(0,0)}
+
+function stats(){
+ const done=Object.keys(DAYS).filter(k=>DAYS[k].done).map(Number).sort((a,b)=>a-b);
+ const n=dayNum();let streak=0;for(let d=DAYS[n]?.done?n:n-1;DAYS[d]?.done;d--)streak++;
+ let bestS=0,run=0,prev=null;for(const d of done){run=prev===d-1?run+1:1;bestS=Math.max(bestS,run);prev=d}
+ const avg=done.length?Math.round(done.reduce((s,d)=>s+DAYS[d].tiers.reduce((a,t)=>a+PTS[t],0),0)/done.length):0;
+ return{played:done.length,streak,bestS,avg}
+}
+function home(){
+ clearInterval(timer);const s=stats(),n=dayNum();
+ $('stats').innerHTML=[["Played",s.played],["Streak",s.streak],["Best streak",s.bestS],["Avg score",s.avg]].map(([l,v])=>`<div><b>${v}</b>${l}</div>`).join('');
+ $('dailyBtn').textContent=DAYS[n]?.done?`Today's results.`:DAYS[n]?.tiers?.length?`Finish today's five.`:`Play today's five.`;
+ $('topR').textContent=`Daily #${n}`;show('home');
+}
+
+function startDaily(){
+ const n=dayNum();const rec=DAYS[n]||(DAYS[n]={tiers:[],answers:[],done:false});
+ if(rec.done)return doneDaily();
+ G={mode:'daily',n,list:dailyList(n),i:rec.tiers.length,tiers:rec.tiers,answers:rec.answers};ask();
+}
+function startUnl(){
+ const pool=BANK.map((_,i)=>i);for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+ G={mode:'unl',list:pool,i:0,tiers:[],answers:[],lives:3,score:0};ask();
+}
+function bar(){
+ if(G.mode==='daily'){$('prog').innerHTML=G.list.map((_,i)=>`<i class="${i<G.tiers.length?'t'+G.tiers[i]:i===G.i?'now':''}"></i>`).join('');$('lives').innerHTML='';$('qNum').textContent=`Daily #${G.n} · Prompt ${G.i+1} of ${PER_DAY}`}
+ else{$('prog').innerHTML=G.tiers.slice(-10).map(t=>`<i class="t${t}"></i>`).join('')||'<i></i>';$('lives').innerHTML=`<span>Lives ${'■'.repeat(G.lives)}${'□'.repeat(3-G.lives)}</span><span>Score ${G.score}</span>`;$('qNum').textContent=`Unlimited · Round ${G.i+1}`}
+ $('topR').textContent=G.mode==='daily'?`Daily #${G.n}`:`Unlimited`;
+}
+function ask(){
+ if(G.mode==='unl'&&G.i>=G.list.length){G.list=G.list.concat(G.list);}
+ const pi=G.list[G.i];bar();$('qText').textContent=BANK[pi].q;
+ let t0=Date.now();
+ if(G.mode==='daily'){const rec=DAYS[G.n];if(rec.at&&rec.atI===G.i)t0=rec.at;else{rec.at=t0;rec.atI=G.i;save('dc_days',DAYS)}}
+ $('askBox').hidden=false;$('res').hidden=true;$('ansI').value='';$('ansI').disabled=false;$('tryMsg').textContent='';G.tries=0;show('play');
+ setTimeout(()=>$('ansI').focus(),40);
+ clearInterval(timer);G.locked=false;
+ timer=setInterval(()=>{const left=SECS-(Date.now()-t0)/1000;$('tbar').style.width=Math.max(0,left/SECS*100)+'%';if(left<=0)lock('',null)},100);
+}
+function tryAns(raw){
+ if(!G||G.locked)return;const pi=G.list[G.i],r=judge(pi,raw),k=norm(raw);
+ if(!k)return;
+ if(r)return lock(raw,r);
+ G.tries=(G.tries||0)+1;const f=$('ansF');f.classList.remove('nope');void f.offsetWidth;f.classList.add('nope');
+ $('tryMsg').innerHTML=`<b>${esc(raw.trim())}</b> isn\u2019t on the list. Keep digging. Tries: ${G.tries}`;$('ansI').value='';$('ansI').focus();
+}
+function lock(raw,r){
+ if(!G||G.locked)return;G.locked=true;clearInterval(timer);
+ const pi=G.list[G.i],B=BANK[pi],tier=r?r.tier:0;
+ G.tiers.push(tier);G.answers.push(raw.trim());
+ if(G.mode==='daily'){if(G.tiers.length>=PER_DAY)DAYS[G.n].done=true;save('dc_days',DAYS)}
+ else{G.score+=PTS[tier];if(!tier)G.lives--}
+ const pick=(t,n)=>B.list.filter(x=>x.tier===t).sort(()=>Math.random()-.5).slice(0,n).map(x=>esc(x.show)).join(', ');
+ const grails=pick(4,3),basics=pick(1,2);
+ const groups=[4,3,2,1].map(t=>{const l=B.list.filter(x=>x.tier===t).map(x=>esc(x.show));return l.length?`<p><b class="c${t}">${NAMES[t]}</b> ${l.join(', ')}</p>`:''}).join('');
+ const last=G.mode==='daily'?G.tiers.length>=PER_DAY:G.lives<=0;
+ $('askBox').hidden=true;$('ansI').disabled=true;
+ $('res').innerHTML=`<div class="big c${tier}">${NAMES[tier]}</div><div class="pts">${tier?`+${PTS[tier]}`:'+0'}${r?` <span class="peek">· about ${r.pct<1?r.pct.toFixed(2):Math.round(r.pct)}% of players say this</span>`:''}${G.mode==='unl'&&!tier?' · lost a life':''}</div>
+ <p>${r?`You said <b>${esc(raw.trim())}</b>${norm(r.show)!==norm(raw)?`, autocorrected to <b>${esc(r.show)}</b>`:''}.`:`Time ran out${G.tries?` after ${G.tries} tr${G.tries===1?'y':'ies'}`:''}.`}</p>
+ ${G.mode==='unl'&&basics?`<p class="peek">Everyone says: <b>${basics}</b></p>`:''}${G.mode==='unl'&&grails&&tier<4?`<p class="peek">Grails you could have had: <b>${grails}</b></p>`:''}
+ ${G.mode==='unl'?`<details><summary>See every answer</summary><div class="all">${groups}</div></details>`:''}
+ <button class="box on" id="nextBtn">${last?'See results':'Next prompt'}</button>`;
+ $('res').hidden=false;bar();$('nextBtn').focus();
+ $('nextBtn').addEventListener('click',()=>{G.i++;if(last)return G.mode==='daily'?doneDaily():doneUnl();ask()});
+}
+function countdown(){const now=new Date();const t=chiDate(now);let ms=0;for(let m=1;m<=26*60;m++){if(chiDate(new Date(now.getTime()+m*60000))!==t){ms=m*60000;break}}const h=Math.floor(ms/36e5),m=Math.round(ms%36e5/6e4);return `${h}h ${m}m`}
+function doneDaily(){
+ clearInterval(timer);const n=dayNum(),rec=DAYS[n],list=dailyList(n);const score=rec.tiers.reduce((a,t)=>a+PTS[t],0);
+ const grid=rec.tiers.map(t=>SQ[t]).join('');const share=`Hot Shot #${n} ${score}/${PER_DAY*100}\n${grid}\nplay.burntla.com`;
+ $('done').innerHTML=`<p class="k">Daily #${n}</p><h2>${score>=300?'Deep cuts only':score>=150?'Solid dig':'Too basic'}</h2><div class="score">${score}</div><p class="k">out of ${PER_DAY*100}</p><div class="grid">${grid}</div>
+ <div class="row2"><button class="box on" id="copyBtn">Copy result</button><button class="box" id="goUnl">Play unlimited</button></div>
+ <p class="note" id="copyMsg">Next daily in ${countdown()}</p>
+ <div class="recap">${list.map((pi,i)=>{const mine=judge(pi,rec.answers[i]||'');const all=[4,3,2,1].map(t=>{const l=BANK[pi].list.filter(x=>x.tier===t).map(x=>`<span class="${mine&&mine.show===x.show?'you':''}">${esc(x.show)}</span>`);return l.length?`<span class="rk"><b class="c${t}">${NAMES[t]}</b> ${l.join(', ')}</span>`:''}).join('');return `<div><span>${esc(BANK[pi].q)}<br><span class="k">${esc(rec.answers[i]||'no answer')}</span><span class="ansAll" hidden>${all}</span></span><b class="c${rec.tiers[i]}">${NAMES[rec.tiers[i]]}</b></div>`}).join('')}</div>
+ <div class="row2"><button class="box" id="showAll">See all answers</button><button class="box" id="goHome">Home</button></div>`;
+ $('topR').textContent=`Daily #${n}`;show('done');
+ $('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(share);$('copyMsg').textContent='Copied. Paste it in the group chat.'}catch(e){$('copyMsg').textContent='Copy was blocked here. Screenshot it instead.'}});
+ $('goUnl').addEventListener('click',startUnl);$('goHome').addEventListener('click',home);
+ $('showAll').addEventListener('click',e=>{const on=e.currentTarget.classList.toggle('on');document.querySelectorAll('.ansAll').forEach(x=>x.hidden=!on);e.currentTarget.textContent=on?'Hide answers':'See all answers'});
+}
+function doneUnl(){
+ clearInterval(timer);const best=Math.max(load('dc_unl_best',0),G.score);save('dc_unl_best',best);
+ const grails=G.tiers.filter(t=>t===4).length;
+ $('done').innerHTML=`<p class="k">Unlimited</p><h2>Out of lives</h2><div class="score">${G.score}</div><p class="k">${G.i} rounds · ${grails} grail${grails===1?'':'s'} · best ${best}</p><div class="grid">${G.tiers.map(t=>SQ[t]).join('')}</div>
+ <div class="row2"><button class="box on" id="again">Run it back</button><button class="box" id="goHome">Home</button></div>`;
+ show('done');$('again').addEventListener('click',startUnl);$('goHome').addEventListener('click',home);
+}
+$('ansF').addEventListener('submit',e=>{e.preventDefault();tryAns($('ansI').value)});
+$('dailyBtn').addEventListener('click',startDaily);
+$('unlBtn').addEventListener('click',startUnl);
+$('homeLink').addEventListener('click',e=>{e.preventDefault();home()});
+home();
+}
+</script>
+</body>
+</html>
