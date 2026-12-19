@@ -153,4 +153,7 @@ home();
 }
 /* came from the locked password page: send every store link back to it */
 (function(){let pw=false;try{const q=new URLSearchParams(location.search);if(q.get('from')==='password'){sessionStorage.setItem('hs_pw','1');history.replaceState(null,'',location.pathname)}pw=sessionStorage.getItem('hs_pw')==='1'||/burntla\.com\/password/.test(document.referrer)}catch(e){}
- if(pw)document.querySelectorAll('a[href^="https://burntla.com"]').forEach(a=>a.href='https://burntla.com/password')})();
+ if(!pw)return;
+ document.querySelectorAll('a[href^="https://burntla.com"]').forEach(a=>{a.href='https://burntla.com/password';
+  if(a.classList.contains('nav'))a.textContent='Back.';
+  else if(!/^burntla\.com/i.test(a.textContent.trim()))a.hidden=true})})();
