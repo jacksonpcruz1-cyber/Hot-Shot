@@ -265,10 +265,10 @@ const PER_DAY=5,SECS=20;
 
 /* answer bank: starter tiers 1 to 5 fold into 4 tiers */
 const BANK=PROMPTS.map(p=>{const map=new Map(),list=[];(p.a+(DEEP[p.q]?','+DEEP[p.q]:'')).split(',').forEach(e=>{const [names,t]=e.split('/');const al=names.split('|');const show=cap(al[0]);if(list.some(x=>x.show===show))return;const o={show,raw:+t,tier:0};list.push(o);al.forEach(x=>{const k=norm(x);if(k&&!map.has(k))map.set(k,o)})});
- /* rarity: rank every answer from most common to rarest. Grail is always the 2 rarest, Rare is only the next 4.5% of answers,
+ /* rarity: rank every answer from most common to rarest. Grail is always the 2 rarest, Rare is only the next 5% of answers (the really obscure ones),
     Basic is the answers almost everyone says, and every other real answer is Fresh. */
  const ord=list.map((_,i)=>i).sort((a,b)=>list[b].raw-list[a].raw||b-a);
- const N=list.length,nRare=Math.max(1,Math.round(N*.045));
+ const N=list.length,nRare=Math.max(1,Math.round(N*.05));
  ord.forEach((i,r)=>{const o=list[i];o.tier=r<2?4:r<2+nRare?3:o.raw<=2?1:2});
  /* starter estimate of how many players say each answer, until real answers are counted */
  const W=[0,30,6,1,.5,.25,.2];const tot=list.reduce((s,o)=>s+W[Math.min(6,o.raw)||3],0);
