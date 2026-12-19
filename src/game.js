@@ -13,6 +13,7 @@ const PER_DAY=5,SECS=20;
 const BANK=PROMPTS.map(p=>{const map=new Map(),list=[];(p.a+(DEEP[p.q]?','+DEEP[p.q]:'')).split(',').forEach(e=>{const [names,t]=e.split('/');const al=names.split('|');const show=cap(al[0]);if(list.some(x=>x.show===show))return;const o={show,raw:+t,tier:0};list.push(o);al.forEach(x=>{const k=norm(x);if(k&&!map.has(k))map.set(k,o)})});
  /* rarity: rank every answer from most common to rarest. Grail is always the 2 rarest, Rare is only the next 5% of answers (the really obscure ones),
     Basic is the answers almost everyone says, and every other real answer is Fresh. */
+ if(typeof BUMP!=='undefined'&&BUMP[p.q])Object.entries(BUMP[p.q]).forEach(([k,v])=>{const o=map.get(norm(k));if(o)o.raw=v});
  const ord=list.map((_,i)=>i).sort((a,b)=>list[b].raw-list[a].raw||b-a);
  const N=list.length,nRare=Math.max(1,Math.round(N*.05));
  ord.forEach((i,r)=>{const o=list[i];o.tier=r<2?4:r<2+nRare?3:o.raw<=2?1:2});
@@ -35,7 +36,7 @@ function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1
 /* the first 34 prompts are shuffled once. Prompts added later go to the end in the order they were added, so days already scheduled never change */
 const BASE=34;const R=mulberry(20261219);const ORDER=BANK.map((_,i)=>i).slice(0,BASE);for(let i=ORDER.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[ORDER[i],ORDER[j]]=[ORDER[j],ORDER[i]]}for(let i=BASE;i<BANK.length;i++)ORDER.push(i);
 function chiDate(d=new Date()){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles'}).format(d)}
-function dayNum(){const [y,m,d]=chiDate().split('-').map(Number);return Math.max(1,Math.round((Date.UTC(y,m-1,d)-Date.UTC(2026,11,19))/864e5)+1)}
+function dayNum(){const [y,m,d]=chiDate().split('-').map(Number);return Math.max(1,Math.round((Date.UTC(y,m-1,d)-Date.UTC(2026,11,18))/864e5)+1)}
 function dailyList(n){return Array.from({length:PER_DAY},(_,i)=>ORDER[((n-1)*PER_DAY+i)%ORDER.length])}
 
 /* saved progress, this browser only */
