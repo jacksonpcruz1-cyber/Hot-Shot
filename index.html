@@ -65,6 +65,7 @@ button{font:inherit;cursor:pointer}
   <button class="box" id="unlBtn">Unlimited.</button>
  </div>
  <div class="stats" id="stats"></div>
+ <p class="streakNote">Keep a daily streak for a surprise.</p>
  <p class="note">Five prompts a day. One shot each. New set at midnight Pacific time.</p>
 </section>
 
@@ -88,6 +89,7 @@ button{font:inherit;cursor:pointer}
 .res p{margin:8px 0}
 .peek{font-size:14px;color:var(--mute)}
 .peek b{color:var(--ink)}
+.streakNote{font-weight:900;text-transform:uppercase;letter-spacing:.12em;font-size:13px;color:var(--accent,#e2692a);text-align:center;margin:18px 0 6px}
 .wow{font-weight:900;text-transform:uppercase;letter-spacing:.04em;color:var(--accent,#e2692a);margin:.4em 0 0}
 details{margin:12px 0;font-size:14px}summary{cursor:pointer;font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:.1em}
 .all{display:grid;gap:8px;margin-top:10px}.all p{margin:0}
@@ -404,7 +406,7 @@ $('homeLink').addEventListener('click',e=>{e.preventDefault();home()});
 home();
 }
 /* came from the locked password page: send every store link back to it */
-(function(){let pw=false;try{const q=new URLSearchParams(location.search);if(q.get('from')==='password'){sessionStorage.setItem('hs_pw','1');history.replaceState(null,'',location.pathname)}pw=sessionStorage.getItem('hs_pw')==='1'||/burntla\.com\/password/.test(document.referrer)}catch(e){}
+(function(){let pw=false;try{pw=new URLSearchParams(location.search).get('from')==='password'}catch(e){}
  if(!pw)return;
  document.querySelectorAll('a[href^="https://burntla.com"]').forEach(a=>{a.href='https://burntla.com/password';
   if(a.classList.contains('nav'))a.textContent='Back.';

@@ -152,7 +152,7 @@ $('homeLink').addEventListener('click',e=>{e.preventDefault();home()});
 home();
 }
 /* came from the locked password page: send every store link back to it */
-(function(){let pw=false;try{const q=new URLSearchParams(location.search);if(q.get('from')==='password'){sessionStorage.setItem('hs_pw','1');history.replaceState(null,'',location.pathname)}pw=sessionStorage.getItem('hs_pw')==='1'||/burntla\.com\/password/.test(document.referrer)}catch(e){}
+(function(){let pw=false;try{pw=new URLSearchParams(location.search).get('from')==='password'}catch(e){}
  if(!pw)return;
  document.querySelectorAll('a[href^="https://burntla.com"]').forEach(a=>{a.href='https://burntla.com/password';
   if(a.classList.contains('nav'))a.textContent='Back.';
