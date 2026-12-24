@@ -39,7 +39,11 @@ function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1
 const BASE=34;const R=mulberry(20261219);const ORDER=BANK.map((_,i)=>i).slice(0,BASE);for(let i=ORDER.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[ORDER[i],ORDER[j]]=[ORDER[j],ORDER[i]]}for(let i=BASE;i<BANK.length;i++)ORDER.push(i);
 function chiDate(d=new Date()){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles'}).format(d)}
 function dayNum(){const [y,m,d]=chiDate().split('-').map(Number);return Math.max(1,Math.round((Date.UTC(y,m-1,d)-Date.UTC(2026,11,18))/864e5)+1)}
-function dailyList(n){return Array.from({length:PER_DAY},(_,i)=>ORDER[((n-1)*PER_DAY+i)%ORDER.length])}
+/* prompts added after the first 34 start on day NEW_FROM (Daily #1 is Dec 18 Pacific, so Daily #15 is Jan 1).
+   Every day before it keeps the old 34 prompt cycle, so a merge any time before then changes no day already played.
+   From NEW_FROM the new prompts play first, shuffled once, then the whole list cycles. */
+const NEW_FROM=15,LATE=ORDER.slice(BASE);{const R2=mulberry(20270101);for(let i=LATE.length-1;i>0;i--){const j=Math.floor(R2()*(i+1));[LATE[i],LATE[j]]=[LATE[j],LATE[i]]}}
+function dailyList(n){return Array.from({length:PER_DAY},(_,i)=>{if(n<NEW_FROM)return ORDER[((n-1)*PER_DAY+i)%BASE];const k=(n-NEW_FROM)*PER_DAY+i;return k<LATE.length?LATE[k]:ORDER[(k-LATE.length)%ORDER.length]})}
 
 /* saved progress, this browser only */
 function load(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
