@@ -12,4 +12,5 @@ Daily rare answer trivia by burnt. Live at https://play.burntla.com (Vercel depl
 
 ## Adding prompts
 Add new prompts at the END of the prompt list so the daily schedule for past days doesn't change.
+Prompts added after the first 34 start on day `NEW_FROM` in `src/game.js` (Daily #15 is Jan 1). Every day before it keeps the old cycle, so merge a new batch before that day.
 Go deep: 75 to 250 real answers per prompt where possible. No dashes or semicolons in on-screen copy.
